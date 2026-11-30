@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>हम तुम पढ़े — बिहार बोर्ड कक्षा 9, 10 और 12 प्रश्न सेट</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF8F3; --bg2:#FFFFFF; --card:#FFFFFF; --ink:#171A1E; --muted:#5C665F; --line:#E7E0D2;
+  --teal:#0B6B57; --teal-dark:#084C3E; --teal-soft:#E6F2ED;
+  --saffron:#E86A17; --saffron-soft:#FDEEE1;
+  --gold:#B7791F; --gold-soft:#FBF0D3;
+  --red:#C0392B; --red-soft:#FDECEA;
+  --blue:#1D5FA8; --blue-soft:#E7F0FA;
+  --violet:#5B4CAD; --violet-soft:#ECE9F7;
+  --shadow:0 10px 30px rgba(23,26,30,.08); --shadow-lg:0 24px 60px rgba(23,26,30,.18);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121512; --bg2:#171A17; --card:#1B1F1B; --ink:#F1EFE8; --muted:#A8B0A6; --line:#2C332C;
+    --teal:#2FBF9B; --teal-dark:#7EDDC3; --teal-soft:#17352D;
+    --saffron:#FF8A3D; --saffron-soft:#3A2415;
+    --gold:#E5B95C; --gold-soft:#332A14;
+    --red:#FF7A6B; --red-soft:#3A1E1A;
+    --blue:#6FA8E8; --blue-soft:#182A40;
+    --violet:#A99CFF; --violet-soft:#262243;
+    --shadow:0 10px 30px rgba(0,0,0,.35); --shadow-lg:0 24px 60px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans","Noto Sans Devanagari",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+button,[role="button"],select,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+a{color:var(--teal)}
+img{max-width:100%}
+h1,h2,h3{font-family:"Bricolage Grotesque","Noto Sans Devanagari",sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* Announcement */
+.announce{background:var(--teal-dark);color:#fff;text-align:center;padding:9px 14px;font-size:13.5px;font-weight:600}
+@media(prefers-color-scheme:dark){.announce{background:#0A2E26}}
+.announce b{color:#FFD9A8}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
+.logo-mark{width:42px;height:42px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:20px}
+.logo b{font-family:"Bricolage Grotesque";font-size:20px;letter-spacing:-.02em;display:block;line-height:1}
+.logo small{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+nav.mainnav{display:flex;gap:4px;margin-left:10px}
+nav.mainnav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:10px}
+nav.mainnav a:hover{background:var(--teal-soft)}
+.header-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:19px;color:var(--ink)}
+.icon-btn .count{position:absolute;top:-6px;right:-6px;background:var(--saffron);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.cart-btn{background:var(--ink);color:var(--bg);border-color:var(--ink);width:auto;padding:0 16px;gap:8px;display:flex;font-weight:700;font-size:14.5px}
+@media(max-width:760px){nav.mainnav{display:none}.logo small{display:none}}
+
+/* Hero */
+.hero{padding:38px 0 10px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
+.hero-tag{display:inline-flex;gap:8px;align-items:center;background:var(--saffron-soft);color:var(--saffron);font-weight:800;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.hero h1{font-size:clamp(36px,5.6vw,58px);letter-spacing:-.03em;margin:16px 0 14px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero h1 .hl{color:var(--saffron)}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:54ch;margin:0 0 20px}
+.hero-search{display:flex;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow);max-width:560px}
+.hero-search input{flex:1;border:0;outline:0;background:transparent;padding:10px 12px;font-size:15.5px;color:var(--ink);min-width:0}
+.hero-search button{background:var(--teal);color:#fff;border:0;border-radius:11px;padding:0 20px;font-weight:800}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}
+.hero-stats div b{font-family:"Bricolage Grotesque";font-size:22px;display:block}
+.hero-stats div span{font-size:13px;color:var(--muted);font-weight:600}
+.hero-visual{position:relative}
+.hero-card-main{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:18px;transform:rotate(1.2deg)}
+.hero-files{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.mini-file{border-radius:14px;padding:14px;color:#fff;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.mini-file b{font-size:14px;line-height:1.3}
+.mini-file span{font-size:12px;opacity:.9;font-weight:700}
+.float-badge{position:absolute;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:10px 14px;font-weight:800;font-size:13.5px;display:flex;gap:8px;align-items:center}
+.fb1{top:-14px;right:18px;transform:rotate(-2deg)}
+.fb2{bottom:-14px;left:10px;transform:rotate(2deg)}
+@media(max-width:880px){.hero-visual{margin-top:8px}}
+
+/* File type chips */
+.ft{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 9px;border-radius:7px;text-transform:uppercase}
+.ft-pdf{background:var(--red-soft);color:var(--red)} .ft-apk{background:var(--teal-soft);color:var(--teal)}
+.ft-doc{background:var(--blue-soft);color:var(--blue)} .ft-zip{background:var(--gold-soft);color:var(--gold)}
+.ft-xls{background:var(--teal-soft);color:var(--teal)} .ft-vid{background:var(--violet-soft);color:var(--violet)}
+
+/* Toolbar */
+.shop{padding:30px 0 10px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.section-head h2{font-size:30px;letter-spacing:-.02em}
+.section-head p{color:var(--muted);margin:6px 0 0;font-size:14.5px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;min-height:40px}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toolbar select{margin-left:auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font-weight:600;min-height:42px}
+@media(max-width:640px){.toolbar select{margin-left:0;width:100%}}
+.result-count{font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:12px}
+
+/* Product grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.card:hover{box-shadow:var(--shadow)}
+.cover{height:168px;position:relative;padding:16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-28px;bottom:-38px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14)}
+.cover .cover-icon{font-size:34px;line-height:1;margin-top:30px}
+.cover h3{color:#fff;font-size:19px;position:relative;z-index:1;max-width:16ch}
+.cover .cover-meta{font-size:12px;font-weight:700;opacity:.92;position:relative;z-index:1}
+.wish{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:17px;display:grid;place-items:center;color:#333}
+.wish.active{background:#FFE3E0;color:#C0392B}
+.off-badge{position:absolute;top:12px;left:12px;z-index:2;background:#fff;color:#B34700;font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card-body h3{font-size:17.5px;letter-spacing:-.01em}
+.card-body p.desc{color:var(--muted);font-size:14px;margin:0}
+.meta-row{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:600}
+.rating{color:var(--gold);font-weight:800}
+.price-row{display:flex;align-items:baseline;gap:9px;margin-top:auto;padding-top:6px}
+.price{font-family:"Bricolage Grotesque";font-size:24px;font-weight:800}
+.mrp{color:var(--muted);text-decoration:line-through;font-size:14.5px}
+.free-tag{color:var(--teal);font-weight:800}
+.card-actions{display:flex;gap:8px}
+.btn{border-radius:12px;border:0;font-weight:800;padding:11px 14px;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+.btn-primary{background:var(--teal);color:#fff;flex:1}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-saffron{background:var(--saffron);color:#fff;flex:1}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.in-cart{background:var(--teal-soft)!important;color:var(--teal)!important}
+
+/* Features */
+.features{padding:36px 0 6px}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.feat-grid{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.feat .fi{font-size:26px;margin-bottom:8px}
+.feat b{display:block;font-size:15.5px;margin-bottom:4px}
+.feat p{margin:0;color:var(--muted);font-size:13.5px}
+
+/* How it works */
+.how{padding:30px 0}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:760px){.how-grid{grid-template-columns:1fr}}
+.step{border-top:3px solid var(--teal);background:var(--card);border-radius:0 0 16px 16px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px}
+.step .num{font-family:"Bricolage Grotesque";font-size:30px;color:var(--teal);font-weight:800}
+.step b{display:block;margin:6px 0 4px;font-size:16px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+
+/* Bundle banner */
+.bundle{background:var(--teal-dark);color:#fff;border-radius:22px;padding:28px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;margin:14px 0 6px}
+@media(prefers-color-scheme:dark){.bundle{background:#0A2E26}}
+@media(max-width:760px){.bundle{grid-template-columns:1fr}}
+.bundle h2{color:#fff;font-size:28px;margin-bottom:8px}
+.bundle p{color:#CDE8DF;margin:0;max-width:52ch}
+.bundle-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:18px;text-align:center}
+.bundle-box .bp{font-family:"Bricolage Grotesque";font-size:36px;font-weight:800}
+.bundle-box button{background:var(--saffron);color:#fff;border:0;border-radius:11px;padding:12px 18px;font-weight:800;width:100%;margin-top:10px}
+
+/* FAQ */
+.faq{padding:28px 0 10px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:4px 18px}
+.faq summary{font-weight:700;padding:13px 0;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+
+footer{margin-top:36px;border-top:1px solid var(--line);padding:28px 0 90px;background:var(--bg2)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px}
+@media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+footer b{font-family:"Bricolage Grotesque"}
+footer p,footer a{color:var(--muted);font-size:14px}
+footer a{display:block;text-decoration:none;padding:4px 0}
+footer a:hover{color:var(--teal)}
+
+/* Drawer / Modal */
+.overlay{position:fixed;inset:0;background:rgba(10,14,12,.55);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--bg2);z-index:90;display:none;flex-direction:column;box-shadow:var(--shadow-lg)}
+.drawer.show{display:flex;animation:slideIn .3s cubic-bezier(.2,.8,.25,1)}
+@keyframes slideIn{from{transform:translateX(60px);opacity:.4}to{transform:none;opacity:1}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:20px}
+.drawer-body{flex:1;overflow:auto;padding:16px 18px}
+.drawer-foot{border-top:1px solid var(--line);padding:16px 18px;background:var(--card)}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-thumb{width:54px;height:54px;border-radius:11px;color:#fff;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.cart-item b{font-size:14.5px;display:block;line-height:1.35}
+.cart-item small{color:var(--muted);font-weight:600}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:32px;height:32px;min-height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.remove{margin-left:auto;background:none;border:0;color:var(--red);font-size:13px;font-weight:700;align-self:flex-start;min-height:32px}
+.promo{display:flex;gap:8px;margin:12px 0}
+.promo input{flex:1;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--card);color:var(--ink);text-transform:uppercase;min-width:0}
+.promo button{background:var(--ink);color:var(--bg);border:0;border-radius:11px;padding:0 16px;font-weight:800}
+.totals div{display:flex;justify-content:space-between;font-size:14.5px;padding:3px 0;color:var(--muted);font-weight:600}
+.totals .grand{font-size:18px;color:var(--ink);font-weight:800;border-top:1px dashed var(--line);margin-top:8px;padding-top:10px}
+.empty{text-align:center;padding:38px 10px;color:var(--muted)}
+.empty .big{font-size:44px;margin-bottom:8px}
+
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:16px}
+.modal.show{display:grid}
+.modal-box{background:var(--bg2);border-radius:20px;max-width:640px;width:100%;max-height:92dvh;overflow:auto;box-shadow:var(--shadow-lg);position:relative}
+.modal-cover{height:190px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.modal-cover h3{color:#fff;font-size:26px;max-width:20ch}
+.modal-body{padding:20px}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.spec{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.spec span{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;display:block}
+.spec b{font-size:14.5px}
+.includes{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.includes li{margin-bottom:4px}
+.close-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:17px;color:#222;z-index:2}
+.form-grid{display:grid;gap:12px}
+.form-grid label{font-weight:700;font-size:14px;display:grid;gap:6px}
+.form-grid input,.form-grid select{border:1.5px solid var(--line);border-radius:11px;padding:12px;background:var(--card);color:var(--ink)}
+.lock-note{display:flex;gap:9px;align-items:flex-start;background:var(--gold-soft);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:600;color:var(--ink);margin-top:12px}
+.verify-steps{display:grid;gap:10px;margin:18px 0;text-align:left}
+.vstep{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:13px 15px;font-weight:700;font-size:15px}
+.vstep .vic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--line);flex-shrink:0;font-size:16px}
+.vstep.done .vic{background:var(--teal);border-color:var(--teal);color:#fff}
+.vstep.active .vic{border-color:var(--saffron);color:var(--saffron)}
+.vstep small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}
+.spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--saffron);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.success{text-align:center;padding:10px 0}
+.success .tick{width:70px;height:70px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-size:34px;margin:0 auto 14px}
+.dl-list{display:grid;gap:8px;margin-top:16px;text-align:left}
+.dl-list button{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;color:var(--ink);width:100%}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:13px;font-weight:700;font-size:14.5px;z-index:120;transition:.3s;box-shadow:var(--shadow-lg);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.sticky-cart{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:13px 22px;font-weight:800;box-shadow:var(--shadow-lg);display:none;align-items:center;gap:10px;font-size:15px}
+.sticky-cart.show{display:flex}
+
+/* Interactive MCQ */
+.mcq-score{position:sticky;top:70px;z-index:5;background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 15px;font-weight:800;font-size:14.5px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mcq-card{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px}
+.mcq-q{font-weight:700;font-size:15.5px;line-height:1.5;margin:0 0 11px}
+.mcq-q .qn{color:var(--teal);font-family:"Bricolage Grotesque";margin-right:6px}
+.mcq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.mcq-opts{grid-template-columns:1fr}}
+.mcq-opt{display:flex;gap:9px;align-items:flex-start;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-weight:600;font-size:14px;color:var(--ink);width:100%;line-height:1.4}
+.mcq-opt .ol{font-family:"Bricolage Grotesque";font-weight:800;background:var(--bg);border:1.5px solid var(--line);border-radius:7px;min-width:27px;height:27px;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+.mcq-opt:not(:disabled):hover{border-color:var(--teal)}
+.mcq-opt.correct{background:#E3F4E8;border-color:#1E8E4F;color:#14532D}
+.mcq-opt.correct .ol{background:#1E8E4F;border-color:#1E8E4F;color:#fff}
+.mcq-opt.wrong{background:#FDECEA;border-color:#C0392B;color:#7B1D12}
+.mcq-opt.wrong .ol{background:#C0392B;border-color:#C0392B;color:#fff}
+.mcq-opt:disabled{cursor:default;opacity:.92}
+@media(prefers-color-scheme:dark){.mcq-opt.correct{background:#14301F;color:#A7E8BC}.mcq-opt.wrong{background:#3A1E1A;color:#FFB4A6}}
+.mcq-exp{display:none;margin-top:11px;background:var(--gold-soft);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:13.8px;line-height:1.55;color:var(--ink)}
+.qz-final{display:none;background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:14px;padding:16px;font-size:15px;margin:6px 0 14px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.hero-cta a{border-radius:12px;padding:12px 20px;font-weight:800;text-decoration:none;font-size:15px}
+
+/* Bihar Board 12th section */
+.bihar{margin:26px 0 4px;background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:22px;padding:24px}
+.bihar-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between}
+.bihar-head h2{font-size:27px;letter-spacing:-.02em}
+.bihar-head p{color:var(--muted);margin:7px 0 0;max-width:62ch;font-size:14.5px}
+.bihar-badge{background:var(--saffron);color:#fff;font-weight:800;font-size:12.5px;padding:7px 12px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.bihar-subjects{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.bihar-subjects button{border:1.5px solid var(--teal);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;min-height:40px}
+.bihar-subjects button:hover{background:var(--teal);color:#fff}
+.bihar-note{margin-top:14px;font-size:13.5px;font-weight:700;color:var(--teal-dark)}
+/* Class sections — har class ka alag colour */
+.class-sec{margin:28px 0;border-radius:22px;overflow:hidden;border:2px solid var(--sec);background:var(--card);box-shadow:var(--shadow)}
+.sec-12{--sec:#0B6B57;--sec-soft:#E6F2ED}
+.sec-10{--sec:#C0392B;--sec-soft:#FDECEA}
+.sec-9{--sec:#BE185D;--sec-soft:#FCE7F1}
+@media(prefers-color-scheme:dark){
+  .sec-12{--sec:#2FBF9B;--sec-soft:#17352D}
+  .sec-10{--sec:#FF7A6B;--sec-soft:#3A1E1A}
+  .sec-9{--sec:#F27BA7;--sec-soft:#3A1E2A}
+}
+.sec-head{background:var(--sec);color:#fff;padding:22px 24px;display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.sec-head h2{color:#fff;font-size:27px;letter-spacing:-.02em}
+.sec-head p{color:rgba(255,255,255,.92);margin:7px 0 0;max-width:68ch;font-size:14.5px}
+.sec-head .sec-note{font-weight:800;color:#fff}
+.sec-badge{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.65);color:#fff;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;white-space:nowrap;letter-spacing:.04em;text-transform:uppercase}
+.sec-body{padding:20px 22px 24px;background:var(--sec-soft)}
+/* Class 12 streams — har stream ka alag colour */
+.stream-block{margin-bottom:22px}
+.stream-block:last-child{margin-bottom:0}
+.stream-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.stream-head h3{background:var(--stream);color:#fff;font-size:19px;padding:8px 16px;border-radius:999px}
+.stream-head span{font-weight:700;font-size:13.5px;color:var(--muted)}
+/* Subject cards + chapters */
+.subject-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:960px){.subject-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.subject-grid{grid-template-columns:1fr}}
+.subject-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.subject-head{display:flex;gap:11px;align-items:flex-start}
+.subject-ic{width:42px;height:42px;border-radius:11px;color:#fff;display:grid;place-items:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:19px;flex-shrink:0}
+.subject-head h3{font-size:17px;line-height:1.25}
+.subject-hi{color:var(--muted);font-family:"Plus Jakarta Sans","Noto Sans Devanagari",sans-serif;font-size:14px;font-weight:700}
+.subject-head p{margin:3px 0 0;color:var(--muted);font-size:12.5px;font-weight:700}
+.subject-toggle{width:100%}
+.chapter-list{display:flex;flex-direction:column;gap:7px;max-height:380px;overflow:auto;padding-right:2px}
+.chapter-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:8px 11px}
+.chapter-name{font-size:13.5px;font-weight:600;line-height:1.35;min-width:0}
+.chapter-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.chapter-meta{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+@media(max-width:480px){.chapter-meta{display:none}}
+.btn-mini{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 10px;font-weight:700;font-size:12.5px;min-height:34px;white-space:nowrap}
+.btn-mini-dl{background:var(--teal);border-color:var(--teal);color:#fff}
+.q-list{margin:14px 0;padding-left:22px;color:var(--ink);font-size:14.5px}
+.q-list li{margin-bottom:8px;line-height:1.5}
+.wa-share{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-weight:800;border-radius:12px;padding:12px 18px;text-decoration:none;font-size:14.5px;margin-top:12px}
+
+@media(prefers-color-scheme:dark){.bihar-note{color:var(--teal)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* One-question-at-a-time quiz */
+.qz-progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qz-progress div{height:100%;background:var(--teal);transition:width .4s ease}
+.qz-stage{position:relative;overflow:hidden}
+.qz-card{margin-bottom:4px}
+.qz-card.qz-in{animation:qzIn .45s cubic-bezier(.2,.8,.25,1)}
+.qz-card.qz-out{animation:qzOut .28s ease forwards}
+@keyframes qzIn{from{transform:translateX(56px);opacity:0}to{transform:none;opacity:1}}
+@keyframes qzOut{from{transform:none;opacity:1}to{transform:translateX(-56px);opacity:0}}
+.qz-hard{display:inline-block;background:var(--gold-soft);border:1px solid var(--gold);color:var(--ink);font-size:12.5px;font-weight:800;border-radius:999px;padding:5px 11px;margin-bottom:11px}
+.qz-fb{display:none;margin-top:12px;border-radius:12px;padding:13px 14px;font-size:14.3px;line-height:1.65}
+.qz-fb.ok{display:block;background:#E3F4E8;border:1.5px solid #1E8E4F;color:#14532D}
+.qz-fb.bad{display:block;background:#FDECEA;border:1.5px solid #C0392B;color:#7B1D12}
+@media(prefers-color-scheme:dark){.qz-fb.ok{background:#14301F;color:#A7E8BC}.qz-fb.bad{background:#3A1E1A;color:#FFB4A6}}
+.qz-nextrow{display:none;margin-top:12px;gap:12px;align-items:center;flex-wrap:wrap}
+.qz-nextrow.show{display:flex}
+.qz-timer{display:flex;gap:9px;align-items:center;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.3}
+.qz-tnum{font-family:"Bricolage Grotesque";font-size:27px;font-weight:800;color:var(--saffron);min-width:40px;text-align:center}
+.qz-countbar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
+.qz-countbar div{height:100%;background:var(--saffron);transition:width 1s linear}
+.qz-finalbox{background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:14px;padding:22px 16px;text-align:center}
+@media(prefers-reduced-motion:reduce){.qz-card.qz-in,.qz-card.qz-out{animation:none!important}.qz-countbar div,.qz-progress div{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="announce">📚 बिहार बोर्ड कक्षा 9, 10 और 12 &nbsp;•&nbsp; हर अध्याय के <b>20 प्रश्न</b> &nbsp;•&nbsp; एक बार में एक प्रश्न &nbsp;•&nbsp; जवाब के साथ छोटी व्याख्या</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#">
+      <span class="logo-mark">H</span>
+      <span><b>Hum Tum Padhe</b><small>बिहार बोर्ड • प्रश्न अभ्यास</small></span>
+    </a>
+    <nav class="mainnav">
+      <a href="#class12">कक्षा 12</a>
+      <a href="#class10">कक्षा 10</a>
+      <a href="#class9">कक्षा 9</a>
+      <a href="#how">कैसे काम करता है</a>
+      <a href="#faq">सवाल-जवाब</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-tag">🎯 एक बार में एक प्रश्न • बिहार बोर्ड पैटर्न</span>
+        <h1>हर अध्याय के <em>20 प्रश्न</em> — विकल्प चुनो, <span class="hl">तुरंत जवाब</span> जानो।</h1>
+        <p class="lead">कक्षा 9, 10 और 12 (बिहार बोर्ड) के सभी विषयों के अध्यायवार प्रश्न सेट। एक बार में सिर्फ़ एक प्रश्न दिखता है — विकल्प चुनते ही सही जवाब हरा दिखेगा, गलत चुनने पर सही जवाब और छोटी व्याख्या मिलेगी कि चुना हुआ जवाब क्यों गलत था, फिर “अगला प्रश्न” बटन से आगे बढ़ो। कठिन प्रश्नों में 30 सेकंड का टाइमर भी चलता है।</p>
+        <div class="hero-cta">
+          <a href="#class12" style="background:var(--teal);color:#fff">कक्षा 12 के प्रश्न →</a>
+          <a href="#class10" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">कक्षा 10</a>
+          <a href="#class9" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">कक्षा 9</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>3</b><span>कक्षाएँ — 9, 10, 12</span></div>
+          <div><b id="statSets">—</b><span>अध्यायवार प्रश्न सेट</span></div>
+          <div><b>20</b><span>प्रश्न प्रति अध्याय</span></div>
+          <div><b>4</b><span>विकल्प प्रति प्रश्न</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="float-badge fb1">✔ सही जवाब — हरा</div>
+        <div class="hero-card-main">
+          <span class="ft ft-pdf">प्रश्न • नमूना प्रश्न</span>
+          <h3 style="font-size:20px;margin-top:10px">विकल्प पर क्लिक करके देखो — जवाब तुरंत रंग बदलकर दिखता है</h3>
+          <div class="hero-files">
+            <div class="mini-file" style="background:#1E8E4F"><span>विकल्प A / B</span><b>सही जवाब हरा होता है</b></div>
+            <div class="mini-file" style="background:#C0392B"><span>विकल्प C / D</span><b>गलत चुनने पर सही वाला दिख जाता है</b></div>
+            <div class="mini-file" style="background:#1D5FA8"><span>व्याख्या</span><b>हर जवाब के साथ 1–2 पंक्ति की समझ</b></div>
+            <div class="mini-file" style="background:#B7791F"><span>स्कोर</span><b>सेट के अंत में अपना स्कोर देखो</b></div>
+          </div>
+        </div>
+        <div class="float-badge fb2">📚 विज्ञान • कला • वाणिज्य</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CLASS 12 (Bihar Board) -->
+  <section class="class-sec sec-12" id="class12">
+    <div class="sec-head">
+      <div>
+        <h2>🏫 कक्षा 12 — बिहार बोर्ड (इंटर)</h2>
+        <p>कक्षा 12 के सभी विषय — हर विषय के हर अध्याय के 20-20 प्रश्न, हर प्रश्न के 4 विकल्प और जवाब के साथ छोटी व्याख्या। नीचे विज्ञान, कला और वाणिज्य — तीनों संकायों के अलग-अलग भाग हैं।</p>
+        <p class="sec-note" id="qbTotalNote"></p>
+      </div>
+      <span class="sec-badge">कक्षा 12</span>
+    </div>
+    <div class="sec-body" id="streams12"></div>
+  </section>
+
+  <!-- CLASS 10 (Bihar Board) -->
+  <section class="class-sec sec-10" id="class10">
+    <div class="sec-head">
+      <div>
+        <h2>📗 कक्षा 10 — बिहार बोर्ड (मैट्रिक)</h2>
+        <p>कक्षा 10 के सभी विषय — हिंदी, अंग्रेज़ी, गणित, विज्ञान, सामाजिक विज्ञान और संस्कृत। हर विषय के हर अध्याय के 20-20 प्रश्न — 4 विकल्प, तुरंत सही-गलत जानकारी और छोटी व्याख्या के साथ।</p>
+      </div>
+      <span class="sec-badge">कक्षा 10</span>
+    </div>
+    <div class="sec-body"><div class="subject-grid" id="grid10"></div></div>
+  </section>
+
+  <!-- CLASS 9 (Bihar Board) -->
+  <section class="class-sec sec-9" id="class9">
+    <div class="sec-head">
+      <div>
+        <h2>📙 कक्षा 9 — बिहार बोर्ड</h2>
+        <p>कक्षा 9 के सभी विषय — हिंदी, अंग्रेज़ी, गणित, विज्ञान, सामाजिक विज्ञान और संस्कृत। हर विषय के हर अध्याय के 20-20 प्रश्न — 4 विकल्प, तुरंत सही-गलत जानकारी और छोटी व्याख्या के साथ।</p>
+      </div>
+      <span class="sec-badge">कक्षा 9</span>
+    </div>
+    <div class="sec-body"><div class="subject-grid" id="grid9"></div></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feat-grid">
+      <div class="feat"><div class="fi">🎯</div><b>एक बार में एक प्रश्न</b><p>सारे प्रश्न सूची में नहीं दिखते — एक समय में सिर्फ़ एक प्रश्न आता है, जवाब देते ही अगला प्रश्न स्लाइड होकर आ जाता है।</p></div>
+      <div class="feat"><div class="fi">🟢</div><b>तुरंत जानकारी</b><p>सही जवाब हरा होता है। गलत चुनने पर सही वाला विकल्प अपने आप दिख जाता है, ताकि गलती वहीं सुधर जाए।</p></div>
+      <div class="feat"><div class="fi">💡</div><b>छोटी व्याख्या</b><p>हर जवाब के बाद 1–2 पंक्ति की साफ़ व्याख्या — चुना हुआ जवाब क्यों गलत था और सही जवाब क्यों सही है, बस उतना कि बात तुरंत समझ आ जाए।</p></div>
+      <div class="feat"><div class="fi">🏆</div><b>लाइव स्कोर</b><p>हर सेट में ऊपर स्कोर चलता रहता है और अंत में पता चलता है कि 20 में से कितने जवाब सही हुए। कठिन प्रश्नों में 30 सेकंड का टाइमर भी दिखता है।</p></div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="how" id="how">
+    <h2 style="font-size:28px">कैसे काम करता है?</h2>
+    <div class="how-grid">
+      <div class="step"><span class="num">1</span><b>कक्षा और विषय चुनो</b><p>अपनी कक्षा (9, 10 या 12) के भाग में जाओ और विषय के अध्यायवार सेट खोलो। कक्षा 12 में विज्ञान, कला और वाणिज्य के अलग भाग हैं।</p></div>
+      <div class="step"><span class="num">2</span><b>अध्याय के प्रश्न शुरू करो</b><p>किसी भी अध्याय पर “प्रश्न शुरू करो” दबाओ — उस अध्याय का पहला प्रश्न 4 विकल्पों के साथ खुल जाएगा।</p></div>
+      <div class="step"><span class="num">3</span><b>जवाब चुनो, तुरंत सीखो</b><p>एक विकल्प चुनो — सही हरा होगा, गलत पर सही जवाब और छोटी व्याख्या दिखेगी। फिर “अगला प्रश्न” दबाओ; कठिन प्रश्नों में 30 सेकंड बाद अगला प्रश्न अपने आप भी आ जाएगा। अंत में अपना स्कोर देखो।</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <h2 style="font-size:28px;margin-bottom:16px">आम सवाल (FAQ)</h2>
+    <details><summary>प्रश्नों का अभ्यास कैसे करें?</summary><p>अपनी कक्षा के भाग में विषय खोलो, अध्याय के सामने “प्रश्न शुरू करो” दबाओ। एक बार में एक प्रश्न मिलेगा, उसके 4 विकल्प होंगे — एक चुनते ही जवाब सही है या गलत, तुरंत पता चल जाएगा।</p></details>
+    <details><summary>गलत जवाब चुन लिया तो क्या होगा?</summary><p>कोई बात नहीं — तुम्हारा चुना विकल्प लाल होगा और सही वाला विकल्प हरा दिख जाएगा, साथ में छोटी व्याख्या मिलेगी कि चुना हुआ जवाब क्यों गलत था और सही जवाब क्यों सही है। फिर “अगला प्रश्न” दबाकर आगे बढ़ो।</p></details>
+    <details><summary>व्याख्या कितनी लंबी होती है?</summary><p>बिल्कुल छोटी — सिर्फ़ 1–2 पंक्ति। उतनी ही कि सही जवाब क्यों सही है, यह तुरंत और साफ़ समझ आ जाए; ज़्यादा लंबा वर्णन नहीं है।</p></details>
+    <details><summary>क्या मैं पूरा सेट डाउनलोड कर सकता हूँ?</summary><p>हाँ — हर अध्याय के सामने डाउनलोड बटन है। फ़ाइल में सारे 20 प्रश्न, उनके 4-4 विकल्प, सही जवाब और हर जवाब की छोटी व्याख्या मिलेगी, ताकि ऑफ़लाइन भी अभ्यास हो सके।</p></details>
+    <details><summary>मेरा स्कोर कहाँ दिखेगा?</summary><p>सेट खुलते ही ऊपर स्कोर दिखता है — कितने जवाब दिए, कितने सही हुए। सारे 20 जवाब देने पर अंत में अंतिम स्कोर भी दिख जाता है।</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <b style="font-size:19px">Hum Tum Padhe</b>
+      <p>बिहार बोर्ड कक्षा 9, 10 और 12 के लिए अध्यायवार प्रश्न अभ्यास — एक बार में एक प्रश्न, हर प्रश्न के 4 विकल्प, तुरंत जानकारी और छोटी व्याख्या के साथ।</p>
+      <p>📧 anilx576@hotmail.com &nbsp;•&nbsp; 🕘 सुबह 9 – रात 9 (सभी दिन)</p>
+      <a class="wa-share" href="https://wa.me/?text=Hum%20Tum%20Padhe" target="_blank" rel="noopener">🟢 WhatsApp पर Share करो</a>
+    </div>
+    <div>
+      <b>Classes</b>
+      <a href="#class12">कक्षा 12 — विज्ञान / कला / वाणिज्य</a>
+      <a href="#class10">कक्षा 10</a>
+      <a href="#class9">कक्षा 9</a>
+    </div>
+    <div>
+      <b>मदद</b>
+      <a href="#how">कैसे काम करता है</a>
+      <a href="#faq">सवाल-जवाब (FAQ)</a>
+      <a href="#class12">प्रश्न अभ्यास शुरू करो</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px;font-size:13px;color:var(--muted)">© 2026 हम तुम पढ़े • बिहार बोर्ड के विद्यार्थियों के लिए अध्यायवार प्रश्न अभ्यास।</div>
+</footer>
+
+
+<!-- CHAPTER MODAL -->
+<div class="modal" id="chapterModal"><div class="modal-box" id="chapterModalBox"></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var toastTimer;
+function toast(msg){
+  var t=$("toast"); if(!t) return; t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); },2600);
+}
+function closeModal(id){ if(typeof qzStopTimer==="function") qzStopTimer(); var m=$(id); if(m) m.classList.remove("show"); }
+document.addEventListener("DOMContentLoaded", function(){
+  var cm = $("chapterModal");
+  if(cm) cm.addEventListener("click", function(e){ if(e.target===this) closeModal("chapterModal"); });
+});
+
+/* ============ QUESTION BANK: Class 9 / 10 / 12 — chapter-wise, 20 questions per chapter ============ */
+/* ============ MCQ BANK: har question ke 4 options + sahi jawab + chhoti explanation ============ */
+/* Har entry: [prashn, sahi jawab, galat 1, galat 2, galat 3, explanation (1-2 line)] — {c} = chapter ka naam */
+var MCQ_BANK = {"science": [["'{c}' को समझने की सबसे सही शुरुआत क्या है?", "मुख्य परिभाषा और सिद्धांत को ध्यान से समझना", "सिर्फ़ अध्याय का नाम रट लेना", "बिना पढ़े उत्तर का अनुमान लगाना", "केवल अंतिम पृष्ठ पढ़ना", "हर अध्याय की नींव उसकी परिभाषा और मूल सिद्धांत होता है — बाकी सारे प्रश्न वहीं से बनते हैं।"], ["'{c}' में वर्णित प्रयोग का मुख्य उद्देश्य क्या होता है?", "सिद्धांत को करके दिखाकर सत्यापित करना", "केवल समय बिताना", "सिर्फ़ सुंदर चित्र बनाना", "आँकड़ों को उलझा देना", "प्रयोग सिद्धांत को प्रत्यक्ष दिखाता है, इसलिए उसका निष्कर्ष हमेशा सिद्धांत से जुड़ता है।"], ["किसी राशि को मापने के लिए अंतर्राष्ट्रीय (SI) पद्धति में क्या ज़रूरी है?", "मानक इकाई का उपयोग", "हर बार नई इकाई बनाना", "इकाई लिखना ही बंद कर देना", "केवल अनुमान पर चलना", "SI इकाइयाँ सब जगह एक समान होती हैं, इसलिए मापन की तुलना आसानी से हो पाती है।"], ["'{c}' का संख्यात्मक प्रश्न हल करने का सही क्रम कौन सा है?", "आँकड़े लिखो, फिर सूत्र चुनो, फिर गणना करो, फिर इकाई सहित उत्तर", "सीधा उत्तर लिख दो", "पहले उत्तर, बाद में सूत्र", "केवल इकाई लिख दो", "इस क्रम से गलती सबसे कम होती है और बोर्ड में पूरे अंक मिलते हैं।"], ["नामांकित चित्र क्यों ज़रूरी होता है?", "बनावट और कार्य-विधि एक नज़र में स्पष्ट हो जाती है", "केवल पृष्ठ सजाने के लिए", "उत्तर छोटा करने के लिए", "इसका कोई महत्व नहीं", "साफ़ नामांकित चित्र आधी बात वहीं समझा देता है — परीक्षक को भी और पढ़ने वाले को भी।"], ["'{c}' पर 'कारण बताओ' वाला प्रश्न कैसे हल होगा?", "घटना के पीछे का वैज्ञानिक कारण लिखकर", "केवल 'ऐसा ही होता है' लिखकर", "कोई कहानी सुनाकर", "बिना कारण के निष्कर्ष लिखकर", "'कारण बताओ' का मतलब है 'क्यों' का वैज्ञानिक तर्क देना — यही इस प्रश्न की जान है।"], ["ग्राफ़ हमें क्या दिखाता है?", "दो राशियों के बीच का संबंध", "केवल समय का पता", "सिर्फ़ रंगों की जानकारी", "कोई उपयोगी जानकारी नहीं", "एक राशि बदलने पर दूसरी कैसे बदलती है — ग्राफ़ यह संबंध तुरंत दिखा देता है।"], ["'{c}' की अवधारणा को रोज़ के जीवन से जोड़ने का फ़ायदा क्या है?", "समझ गहरी होती है और बात लंबे समय तक याद रहती है", "कोई फ़ायदा नहीं होता", "समय ज़्यादा लगता है", "परीक्षा में इसका उल्टा असर पड़ता है", "जो बात अपने आस-पास दिखती है, उसे भूलना मुश्किल होता है — इसलिए उदाहरण सबसे अच्छा शिक्षक है।"], ["'{c}' में दो अवधारणाओं में अंतर लिखते समय क्या ध्यान दें?", "दोनों की परिभाषा, आधार और उदाहरण अलग-अलग दें", "केवल एक की परिभाषा दें", "दोनों को एक ही बता दें", "बिना आधार के कुछ भी लिख दें", "अंतर हमेशा तुलना के बिंदुओं पर लिखा जाता है — परिभाषा, आधार, उदाहरण।"], ["सूत्र की व्युत्पत्ति में सबसे महत्वपूर्ण क्या है?", "हर चरण का तर्क के साथ आगे बढ़ना", "केवल अंतिम सूत्र रट लेना", "बीच के चरण छोड़ देना", "सूत्र को उल्टा लिखना", "बोर्ड में व्युत्पत्ति के अंक चरणों पर मिलते हैं, इसलिए हर चरण साफ़ लिखना चाहिए।"], ["'{c}' की घटना यदि उलट जाए तो परिणाम पर क्या असर पड़ेगा — ऐसे प्रश्न में क्या करना है?", "सिद्धांत को नई स्थिति पर लागू करके सोचना", "पुराना उत्तर ही दोहरा देना", "प्रश्न छोड़ देना", "बिना सोचे कुछ भी लिख देना", "ऐसे उच्च-स्तरीय प्रश्न सिद्धांत की समझ परखते हैं — नियम वही रहता है, स्थिति बदलती है।"], ["प्रयोग के निष्कर्ष में क्या लिखा जाता है?", "जो सिद्ध हुआ, उसे संक्षेप में स्पष्ट रूप से", "प्रयोग की पूरी विधि दोबारा", "अपनी व्यक्तिगत राय", "असंबंधित तथ्य", "निष्कर्ष में केवल वही लिखते हैं जो प्रयोग से साबित हुआ हो।"], ["'{c}' के लिए दोहराव का सबसे प्रभावी तरीका क्या है?", "परिभाषा, सूत्र और चित्र की एक-पृष्ठ शीट बनाकर दोहराना", "पूरा अध्याय बिना रुके पढ़ना", "केवल प्रश्न रटना", "दोहराव ही न करना", "छोटी-सी सूत्र-बिंदु शीट अंतिम समय में पूरा अध्याय दोहरा देती है।"], ["इकाइयों की जाँच क्यों की जाती है?", "उत्तर की सही दिशा और सत्यता परखने के लिए", "केवल समय बिताने के लिए", "उत्तर लंबा करने के लिए", "इसका कोई लाभ नहीं", "यदि अंतिम इकाई सही नहीं आई तो समझ जाओ कि सूत्र या गणना में कहीं गलती है।"], ["'{c}' में आई एक आम भ्रांति को कैसे दूर करें?", "सही तथ्य को उदाहरण सहित स्पष्ट करके", "भ्रांति को ही सही मानकर", "विषय को छोड़कर", "बिना प्रमाण के तर्क करके", "भ्रांति तभी टूटती है जब सही तथ्य तर्क और उदाहरण के साथ सामने आता है।"], ["बोर्ड पैटर्न में '{c}' से सबसे ज़्यादा किस प्रकार के प्रश्न आते हैं?", "परिभाषा, कारण-बताओ और चित्र व संख्यात्मक आधारित प्रश्न", "केवल एक-शब्द वाले प्रश्न", "सिर्फ़ खाली स्थान भरो वाले प्रश्न", "कोई प्रश्न नहीं आता", "पिछले वर्षों के प्रश्न यही दिखाते हैं — परिभाषा, कारण और प्रयोग व संख्यात्मक पर सबसे ज़्यादा ज़ोर रहता है।"]], "maths": [["'{c}' के प्रश्न हल करने से पहले सबसे ज़रूरी क्या है?", "उसके सभी मुख्य सूत्र समझकर लिख लेना", "बिना सूत्र के हल शुरू कर देना", "केवल उत्तर रट लेना", "प्रश्न को बिना पढ़े छोड़ देना", "गणित में सूत्र ही औज़ार है — सूत्र सही तो हल आधा वहीं हो जाता है।"], ["'{c}' के प्रमेय को कैसे तैयार करें?", "कथन लिखो, फिर चरण-दर-चरण सिद्ध करो", "केवल अंतिम पंक्ति रट लो", "बिना चित्र के छोड़ दो", "प्रमेय को उल्टा लिख दो", "प्रमेय के अंक उसके चरणों पर मिलते हैं — हर चरण का कारण साथ लिखना चाहिए।"], ["सूत्र की व्युत्पत्ति समझने का फ़ायदा क्या है?", "सूत्र भूलने पर उसे दोबारा बनाया जा सकता है", "कोई फ़ायदा नहीं", "समय खराब होता है", "उत्तर छोटा हो जाता है", "रटने वाला सूत्र भूल सकता है, समझा हुआ सूत्र हमेशा दोबारा बनाया जा सकता है।"], ["'{c}' के सरल प्रश्न पहले हल करने की सलाह क्यों दी जाती है?", "आत्म-विश्वास बनता है और आधार पक्का होता है", "समय बर्बाद होता है", "कठिन प्रश्न अपने आप हल हो जाते हैं", "सरल प्रश्न परीक्षा में नहीं आते", "सरल से कठिन की ओर बढ़ना सीखने का सबसे सुरक्षित और तेज़ तरीका है।"], ["कठिन प्रश्न में सबसे पहला कदम क्या होना चाहिए?", "प्रश्न को तोड़कर देखो कि क्या दिया है और क्या निकालना है", "सीधा गणना शुरू कर दो", "उत्तर का अनुमान लगा लो", "प्रश्न छोड़ दो", "कठिन प्रश्न भी छोटे टुकड़ों में सरल हो जाता है — पहले 'दिया क्या है' यही पकड़ो।"], ["ग्राफ़ द्वारा हल करने का मुख्य लाभ क्या है?", "संबंध आँखों के सामने दिखाई देता है", "केवल समय लगता है", "उत्तर गलत हो जाता है", "इसका कोई लाभ नहीं", "ग्राफ़ समीकरण के व्यवहार को दिखा देता है, इसलिए हल समझना आसान हो जाता है।"], ["शब्द-प्रश्न को हल करने का पहला चरण क्या है?", "भाषा को गणित के संकेतों व समीकरण में बदलना", "सीधा जोड़-घटाव कर देना", "आँकड़े बदल देना", "प्रश्न को छोड़ देना", "शब्द-प्रश्न की असली कसौटी यही है — बात को सही समीकरण में बदलना।"], ["'{c}' में होने वाली सबसे आम गलती से कैसे बचें?", "हर चरण के बाद चिह्न और इकाई जाँच लो", "जल्दी-जल्दी हल करो", "बिना जाँचे आगे बढ़ो", "गलती को छिपा दो", "अधिकांश गलतियाँ चिह्न और छोटी गणना में होती हैं — एक नज़र जाँच सब बचा लेती है।"], ["सर्वसमिका को सिद्ध करते समय क्या नियम है?", "एक पक्ष से शुरू करके दूसरे पक्ष तक पहुँचो", "दोनों पक्षों को एक साथ बदल दो", "बीच में बराबर का चिह्न हटा दो", "केवल उत्तर लिख दो", "सर्वसमिका में एक पक्ष को बदलते-बदलते दूसरे पक्ष जैसा बनाना होता है।"], ["'{c}' का छोटा तरीका कब उपयोग करना चाहिए?", "जब मूल विधि अच्छी तरह समझ आ गई हो", "सीखने से पहले ही", "हर बार बिना सोचे", "परीक्षा में पहली बार", "छोटा तरीका समझ के बाद ही सुरक्षित है — बिना समझ के वही सबसे बड़ी गलती बनता है।"], ["मान निकालने वाले प्रश्न में अंतिम जाँच क्या है?", "मान को मूल समीकरण में रखकर सत्यापित करना", "मान लिखकर रुक जाना", "मान को बदल देना", "जाँच की ज़रूरत नहीं", "मान रखने पर दोनों पक्ष बराबर आएँ तो उत्तर पक्का सही है — यह सबसे तेज़ जाँच है।"], ["'{c}' और पिछले अध्याय का संबंध समझने से क्या होता है?", "नई अवधारणा पुरानी नींव पर टिकती है, समझ गहरी होती है", "समय व्यर्थ होता है", "दोनों अध्याय उलझ जाते हैं", "कोई संबंध होता ही नहीं", "गणित एक सीढ़ी है — हर अध्याय पिछले पर खड़ा होता है।"], ["बहुविकल्पीय प्रश्न में विकल्प हटाने की विधि क्या है?", "जो विकल्प स्पष्ट रूप से गलत हैं, उन्हें पहले हटाओ", "पहला विकल्प ही चुन लो", "बिना पढ़े निशान लगाओ", "सब विकल्प एक जैसे होते हैं", "दो गलत विकल्प हटते ही सही उत्तर की संभावना दोगुनी हो जाती है।"], ["ज्यामिति के प्रश्न में चित्र का क्या महत्व है?", "दिया गया तथ्य चित्र पर दिखाई देने से हल स्पष्ट होता है", "केवल सजावट होती है", "चित्र बनाने से अंक कटते हैं", "चित्र की ज़रूरत नहीं", "ज्यामिति में साफ़ चित्र आधा हल होता है — दिए गए बिंदु और माप उसी पर उतारो।"], ["'{c}' की सूत्र-शीट बनाने का सही तरीका क्या है?", "हर सूत्र के साथ एक छोटा उदाहरण भी लिखो", "केवल सूत्रों की लंबी सूची रट लो", "बिना अर्थ के सूत्र लिखो", "शीट ही मत बनाओ", "सूत्र के साथ उदाहरण हो तो अंतिम समय के दोहराव में प्रयोग भी याद आ जाता है।"], ["बोर्ड के 5 अंक वाले प्रश्न में पूरे अंक कैसे मिलते हैं?", "सूत्र, चरण-दर-चरण हल और इकाई सहित अंतिम उत्तर लिखकर", "केवल अंतिम उत्तर लिखकर", "बिना चरण के सीधा जवाब देकर", "आधा हल छोड़कर", "बोर्ड में अंक चरणों पर मिलते हैं — उत्तर गलत भी हो तो सही चरणों के अंक मिल जाते हैं।"]], "hindi": [["'{c}' का सारांश लिखते समय क्या ध्यान रखना चाहिए?", "मुख्य भाव अपने शब्दों में, बिना मूल बात छोड़े", "पूरा पाठ शब्दशः नकल करना", "अपनी ओर से नई घटनाएँ जोड़ना", "केवल पहली पंक्ति लिखना", "सारांश का अर्थ है — मूल की सारी मुख्य बातें, लेकिन भाषा और आकार तुम्हारा अपना।"], ["'{c}' के लेखक या कवि का परिचय देते समय क्या-क्या आना चाहिए?", "नाम, काल, प्रमुख रचनाएँ और भाषा-शैली", "केवल नाम", "सिर्फ़ जन्म-तिथि", "असंबंधित जानकारी", "संक्षिप्त परिचय में यही चार बातें लेखक की पहचान पूरी कर देती हैं।"], ["चरित्र-चित्रण में किस पर ज़ोर दिया जाता है?", "पात्र के गुण, व्यवहार और पाठ के प्रमाणों पर", "केवल पात्र के कपड़ों पर", "अपनी कल्पना पर", "पात्र के नाम पर", "चरित्र-चित्रण पाठ के प्रमाणों से बनता है — पात्र ने क्या कहा और क्या किया, यही उसके गुण दिखाता है।"], ["'{c}' का केंद्रीय भाव क्या बताता है?", "पूरे पाठ का मुख्य संदेश या भावना", "केवल पहले अनुच्छेद का अर्थ", "किसी एक शब्द का अर्थ", "पाठ का शीर्षक मात्र", "केंद्रीय भाव पूरे पाठ की आत्मा होता है — सारी घटनाएँ उसी की ओर इशारा करती हैं।"], ["सप्रसंग व्याख्या में 'प्रसंग' का क्या अर्थ है?", "अंश कहाँ से लिया गया है और किस संदर्भ में है", "केवल अंश का अर्थ", "कवि का नाम मात्र", "पाठ का सारांश", "व्याख्या से पहले प्रसंग बताना ज़रूरी है — अंश कहाँ, कब और किस संदर्भ में आया है।"], ["'{c}' के कठिन शब्दों के अर्थ सीखने का फ़ायदा क्या है?", "पाठ की समझ और अपनी शब्दावली दोनों बढ़ती हैं", "कोई फ़ायदा नहीं", "केवल अंक के लिए", "शब्द भूल जाते हैं", "जो शब्द समझ में आ गया, वह व्याख्या और सारांश दोनों में काम आता है।"], ["शीर्षक की सार्थकता पर प्रश्न में क्या लिखते हैं?", "शीर्षक पाठ के भाव से कैसे जुड़ता है, तर्क सहित", "केवल शीर्षक दोहरा देते हैं", "शीर्षक बदल देते हैं", "बिना तर्क के हाँ कह देते हैं", "सार्थकता का मतलब है — शीर्षक और पाठ के केंद्रीय भाव का संबंध तर्क से दिखाना।"], ["'{c}' में व्यक्त सामाजिक समस्या पर लिखते समय क्या ज़रूरी है?", "पाठ के प्रमाण के साथ समस्या और उसका प्रभाव", "केवल अपनी राय", "समाज से असंबंधित बातें", "बिना उदाहरण के निष्कर्ष", "पाठ जो समस्या उठाता है, उसे उसी के प्रसंगों से सिद्ध करना सबसे प्रभावी होता है।"], ["कविता में 'रस' की पहचान कैसे होती है?", "कविता में व्यक्त प्रमुख भावना से", "केवल शब्द-गिनती से", "कवि के नाम से", "शीर्षक देखकर", "जो भावना पाठक के मन में स्थायी रूप से जगती है, वही कविता का रस होती है।"], ["'{c}' से जुड़े मुहावरे का प्रयोग कैसे सीखें?", "अर्थ समझकर अपने वाक्य में प्रयोग करके", "केवल मुहावरा रट करके", "अर्थ उल्टा लिख करके", "बिना वाक्य के छोड़ करके", "मुहावरा तभी पक्का होता है जब तुम उसे अपने वाक्य में सही जगह बैठा पाओ।"], ["पत्र-लेखन में सबसे पहले क्या आता है?", "संबंधित पता और दिनांक के साथ सही प्रारूप", "सीधा मुख्य बात", "केवल हस्ताक्षर", "बिना संबोधन के शुरुआत", "पत्र के अंक उसके प्रारूप पर भी मिलते हैं — पता, दिनांक, संबोधन का क्रम सही रखो।"], ["निबंध की मज़बूत शुरुआत कैसी होती है?", "विषय से जुड़ी आकर्षक भूमिका के साथ", "सीधे निष्कर्ष से", "असंबंधित कहानी से", "केवल एक पंक्ति से", "भूमिका पाठक को विषय से जोड़ती है — वही पूरे निबंध की दिशा तय करती है।"], ["'{c}' की घटनाओं को क्रमवार लिखने का लाभ क्या है?", "कथा का प्रवाह और कारण-परिणाम स्पष्ट रहता है", "घटनाएँ उलझ जाती हैं", "कोई लाभ नहीं", "उत्तर लंबा हो जाता है", "क्रम सही हो तो पाठक बिना रुके समझता है कि क्या हुआ और क्यों हुआ।"], ["संधि-विच्छेद करते समय क्या मिलता है?", "शब्द के दो मूल भाग और उनके मेल का नियम", "शब्द का विलोम", "शब्द का पर्यायवाची", "वाक्य का अर्थ", "संधि में दो शब्द या वर्ण जुड़ते हैं — विच्छेद उन्हें नियम सहित अलग करके दिखाता है।"], ["'{c}' के पात्र से मिलने वाली सीख कैसे लिखें?", "सीख के साथ पाठ का वह प्रसंग भी दें जहाँ से वह मिलती है", "केवल 'अच्छी सीख मिली' लिख दें", "बिना प्रसंग के दावा करें", "पात्र का नाम ही न लें", "प्रमाण सहित सीख ही उत्तर को विश्वसनीय और प्रभावी बनाती है।"], ["बोर्ड पैटर्न में '{c}' से सबसे संभावित प्रश्न-प्रकार कौन सा है?", "सारांश, सप्रसंग व्याख्या और केंद्रीय भाव पर आधारित", "केवल एक अंक के वस्तुनिष्ठ प्रश्न", "सिर्फ़ संधि-समास पर आधारित", "कोई प्रश्न नहीं बनता", "हर वर्ष इन्हीं तीन प्रकारों पर सबसे ज़्यादा प्रश्न आते हैं — इनकी तैयारी सबसे पहले पक्की करो।"]], "english": [["'{c}' का सारांश लिखने का सबसे अच्छा तरीका क्या है?", "मुख्य बिंदु अपने शब्दों में, क्रम से लिखना", "अध्याय को शब्दशः नकल करना", "अपनी ओर से नई घटनाएँ जोड़ना", "केवल पहली पंक्ति लिखना", "सारांश में मूल के सभी मुख्य बिंदु रहते हैं, लेकिन अपने छोटे शब्दों में।"], ["'{c}' के लेखक के बारे में लिखते समय क्या शामिल करना चाहिए?", "नाम, काल, प्रमुख रचनाएँ और शैली", "केवल नाम", "केवल जन्म-तिथि", "असंबंधित विवरण", "ये चार बिंदु बोर्ड उत्तरों में लेखक का संक्षिप्त परिचय पूरा करते हैं।"], ["'{c}' का चरित्र-चित्रण मुख्य रूप से क्या दिखाना चाहिए?", "पाठ की घटनाओं से सिद्ध पात्र के गुण", "केवल पात्र के कपड़े", "अपनी कल्पना", "केवल पात्र का नाम", "चरित्र-चित्रण प्रमाण पर बनता है — पात्र पाठ में क्या कहता और करता है।"], ["'{c}' का केंद्रीय भाव क्या है?", "पूरे पाठ का मुख्य संदेश या विचार", "एक शब्द का अर्थ", "केवल शीर्षक", "केवल पहला अनुच्छेद", "पाठ की हर घटना एक केंद्रीय भाव की ओर इशारा करती है — वही सूत्र खोजो।"], ["व्याख्या प्रश्न में 'संदर्भ' का क्या अर्थ है?", "पंक्तियाँ कहाँ से ली गई हैं और किस स्थिति में हैं, यह बताना", "केवल पंक्तियों का अनुवाद करना", "केवल कवि का नाम बताना", "सारांश लिखना", "पंक्तियों की व्याख्या से पहले परीक्षक उनका स्रोत और स्थिति जानना चाहता है — यही संदर्भ है।"], ["'{c}' के कठिन शब्द सीखने से सबसे ज़्यादा मदद किसमें मिलती है?", "पाठ को समझने और अपने लेखन को सुधारने में", "किसी में नहीं", "केवल वर्तनी परीक्षा में", "तेज़ी से भूलने में", "संदर्भ में समझा गया शब्द साथ रहता है और उत्तर व लेखन दोनों सुधारता है।"], ["'{c}' के शीर्षक को उचित ठहराने के लिए क्या करना चाहिए?", "कारणों सहित दिखाओ कि शीर्षक केंद्रीय विचार से कैसे मेल खाता है", "केवल शीर्षक दोहरा दो", "नया शीर्षक सुझा दो", "बस कह दो कि अच्छा है", "औचित्य का मतलब है स्पष्ट कारणों से शीर्षक और भाव के बीच संबंध सिद्ध करना।"], ["'{c}' पर आधारित पत्र में सबसे पहले किसका पालन करना चाहिए?", "सही प्रारूप — पता, दिनांक, संबोधन", "सीधे मुख्य बात से शुरू करना", "केवल हस्ताक्षर", "बिना संबोधन के शुरुआत", "प्रारूप के भी अंक मिलते हैं — पता, दिनांक और संबोधन सही क्रम में होने चाहिए।"], ["'{c}' के वाक्यों का कथन बदलते समय सबसे ज़्यादा क्या बदलता है?", "नियमों के अनुसार सर्वनाम, काल और सूचक शब्द", "केवल विराम चिह्न", "केवल बड़े अक्षर", "कुछ नहीं बदलता", "कथन परिवर्तन निश्चित नियमों से होता है — व्यक्ति, काल और 'आज' जैसे शब्द उसी अनुसार बदलते हैं।"], ["वाच्य बदलने में सक्रिय वाक्य का कर्म क्या बन जाता है?", "कर्मवाच्य वाक्य का कर्ता", "वाक्य से हटा दिया जाता है", "वाक्य की क्रिया", "एक विशेषण", "सक्रिय से कर्मवाच्य में कर्ता और कर्म की जगह बदल जाती है — कर्म कर्ता की जगह ले लेता है।"], ["'{c}' के मुख्य विचार पर अनुच्छेद कैसा होना चाहिए?", "लगभग 100 शब्द, एक स्पष्ट विचार, तार्किक क्रम में", "500 शब्दों में कई विचार", "केवल उद्धरण", "असंबद्ध वाक्य", "एक अनुच्छेद का मतलब एक विचार — शुरू करो, समझाओ और लगभग 100 शब्दों में समाप्त करो।"], ["'{c}' की घटनाओं को क्रम से लगाना तुम्हारी किस योग्यता को परखता है?", "कहानी के प्रवाह और कारण-परिणाम की समझ", "लिखावट की गति", "पृष्ठ संख्या याद रखना", "केवल वर्तनी", "क्रम वाले प्रश्न परखते हैं कि तुमने सचमुच समझा कि क्या हुआ और क्यों हुआ।"], ["'{c}' की कविताओं में काव्य-युक्ति कैसे पहचानी जाती है?", "शब्द कैसे ध्वनि, बिंब या विशेष प्रभाव बनाते हैं, इससे", "केवल पंक्तियाँ गिनकर", "कवि के नाम से", "केवल शीर्षक से", "उपमा या अनुप्रास जैसी युक्तियाँ शब्दों के प्रभाव से पहचानी जाती हैं।"], ["'{c}' से मिलने वाली सीख कैसे लिखनी चाहिए?", "सीख के साथ पाठ की वह घटना भी जो उसे सिखाती है", "केवल 'यह अच्छी सीख है' लिखकर", "पाठ का कोई संदर्भ न देकर", "कोई दूसरी कहानी लिखकर", "पाठ के प्रमाण सहित उत्तर हमेशा बिना प्रमाण वाले दावे से बेहतर अंक पाता है।"], ["'{c}' के लघु प्रश्नों के उत्तर की सबसे अच्छी विधि क्या है?", "पाठ से, अपने शब्दों में, बिंदु तक उत्तर देना", "पूरे अनुच्छेद नकल करना", "लंबी भूमिकाएँ लिखना", "हमेशा एक शब्द में उत्तर छोड़ना", "लघु प्रश्नों के निश्चित अंक होते हैं — अपने शब्दों में सटीक, पाठ-आधारित उत्तर सबसे अच्छा है।"], ["बोर्ड पैटर्न के अनुसार '{c}' से सबसे अपेक्षित प्रश्न-प्रकार कौन सा है?", "सारांश, संदर्भ सहित व्याख्या और भाव-आधारित प्रश्न", "केवल खाली स्थान भरो वाले प्रश्न", "केवल वर्तनी के प्रश्न", "कोई प्रश्न नहीं", "वर्ष-दर-वर्ष यही तीन प्रकार सबसे ज़्यादा आते हैं — इन्हें सबसे पहले अच्छी तरह तैयार करो।"]], "social": [["'{c}' की घटनाओं को क्रमवार लिखने का मुख्य कारण क्या है?", "कारण और परिणाम का संबंध स्पष्ट रहता है", "केवल तिथियाँ रटना", "पृष्ठ भरना", "बिना समझे लिखना", "इतिहास क्रम से ही समझ आता है — पहले कारण, फिर घटना, फिर परिणाम।"], ["'{c}' के कारण लिखते समय क्या ज़रूरी है?", "तथ्यों को बिंदुवार, तर्क के साथ प्रस्तुत करना", "केवल एक कारण लिखना", "कल्पना से कारण बनाना", "बिना क्रम के कुछ भी लिखना", "हर बड़े बदलाव के कई कारण होते हैं — उन्हें बिंदुओं में तर्क सहित रखना ही सही विधि है।"], ["'{c}' के परिणाम पर प्रश्न में क्या-क्या आना चाहिए?", "तात्कालिक और दीर्घकालिक दोनों प्रभाव", "केवल एक प्रभाव", "अपनी व्यक्तिगत राय", "असंबंधित तथ्य", "कोई घटना सिर्फ़ उसी समय नहीं, लंबे समय तक असर डालती है — दोनों प्रभाव लिखने से उत्तर पूरा होता है।"], ["मानचित्र-कार्य में सबसे ज़रूरी क्या है?", "सही स्थान पर चिह्न और नाम स्पष्ट लिखना", "केवल रंग भरना", "बिना चिह्न के नाम लिखना", "मानचित्र ही न बनाना", "मानचित्र में स्थिति ही सब कुछ है — चिह्न सही जगह, नाम साफ़ अक्षरों में।"], ["'{c}' की दो अवधारणाओं में अंतर कैसे लिखें?", "परिभाषा, आधार और उदाहरण के साथ तुलना करके", "एक की ही परिभाषा देकर", "दोनों को एक बताकर", "बिना आधार के", "अंतर हमेशा तुलना-बिंदुओं पर होता है — यही उत्तर को स्पष्ट और अंक-योग्य बनाता है।"], ["स्रोत-आधारित प्रश्न का उत्तर कहाँ से दें?", "दिए गए स्रोत को पढ़कर, उसी के आधार पर", "अपनी कल्पना से", "किसी और अध्याय से", "बिना स्रोत पढ़े", "स्रोत-प्रश्न में उत्तर स्रोत के अंदर ही छिपा होता है — उसे ध्यान से पढ़ना ही कुंजी है।"], ["'{c}' का वर्तमान महत्व लिखते समय क्या करें?", "आज की स्थिति से उसका संबंध उदाहरण सहित दें", "केवल प्राचीन बातें दोहराएँ", "बिना संबंध के दावा करें", "विषय छोड़ दें", "पुरानी बात आज से जुड़े तो उसका महत्व अपने आप स्पष्ट हो जाता है।"], ["महत्वपूर्ण तिथियाँ और आँकड़े याद रखने का सही तरीका क्या है?", "घटना के साथ जोड़कर समय-रेखा बनाना", "अलग-अलग बिना अर्थ के रटना", "केवल एक बार देखना", "तिथियाँ छोड़ देना", "समय-रेखा पर हर तिथि अपनी घटना के साथ चिपक जाती है — अकेले रटना सबसे कमज़ोर तरीका है।"], ["'{c}' पर संक्षिप्त टिप्पणी कैसे लिखें?", "परिचय, मुख्य बिंदु और निष्कर्ष — तीन भागों में", "केवल एक पंक्ति में", "पूरा अध्याय नकल करके", "बिना बिंदुओं के", "छोटी टिप्पणी की ताक़त उसकी संरचना है — शुरुआत, बीच के बिंदु और साफ़ निष्कर्ष।"], ["तालिका बनाकर उत्तर देने का फ़ायदा क्या है?", "तुलना और तथ्य एक नज़र में साफ़ दिखते हैं", "उत्तर और लंबा हो जाता है", "कोई फ़ायदा नहीं", "अंक कटते हैं", "जहाँ तुलना या वर्गीकरण हो, वहाँ तालिका पाठक और परीक्षक दोनों के लिए सबसे साफ़ होती है।"], ["'{c}' में वर्णित समस्या का समाधान लिखते समय क्या करें?", "समस्या के कारण से जुड़ता हुआ व्यावहारिक सुझाव दें", "बिना सोचे कुछ भी लिख दें", "समस्या को ही नकार दें", "असंबंधित सुझाव दें", "अच्छा समाधान हमेशा कारण को छूता है — वही उसे व्यावहारिक और विश्वसनीय बनाता है।"], ["'कारण बताओ' प्रश्न में उत्तर की शुरुआत कैसे करें?", "सीधा वैज्ञानिक या ऐतिहासिक कारण से, बिना भूमिका के", "लंबी कहानी से", "केवल 'क्योंकि' लिखकर रुक जाएँ", "प्रश्न दोहराकर", "ऐसे प्रश्नों में सीधा कारण ही अंक दिलाता है — भूमिका में समय न गँवाओ।"], ["'{c}' का सारांश 100 शब्दों में लिखने का नियम क्या है?", "केवल मुख्य बिंदु, अपने शब्दों में, बिना दोहराव के", "पूरा विवरण नकल करना", "नए तथ्य जोड़ना", "2000 शब्द लिखना", "सारांश की कसौटी है — कम शब्दों में सारी मुख्य बातें, एक भी अनावश्यक नहीं।"], ["भारत और बिहार के संदर्भ में '{c}' को समझने का लाभ क्या है?", "अवधारणा अपने परिवेश से जुड़कर जीवंत हो जाती है", "कोई लाभ नहीं", "समय ज़्यादा लगता है", "विषय कठिन हो जाता है", "जो बात अपने आस-पास दिखे, वह कभी भूलती नहीं — स्थानीय उदाहरण सबसे पक्की समझ देता है।"], ["बहुविकल्पीय प्रश्न में सही विकल्प चुनने की सबसे भरोसेमंद विधि क्या है?", "गलत विकल्पों को पहले हटाकर बचे विकल्पों की तुलना करना", "पहला विकल्प चुन लेना", "बिना पढ़े अनुमान लगाना", "सब विकल्प एक समान मानना", "गलत विकल्प हटाने से 4 में से 2 हटते ही सही उत्तर तक पहुँचना बहुत आसान हो जाता है।"], ["बोर्ड पैटर्न में '{c}' से सबसे संभावित प्रश्न-प्रकार कौन सा है?", "कारण-परिणाम, अंतर और स्रोत व मानचित्र आधारित प्रश्न", "केवल एक-शब्द उत्तर", "सिर्फ़ तिथि रटने वाले प्रश्न", "कोई प्रश्न नहीं बनता", "पिछले वर्षों का पैटर्न यही है — इन तीन प्रकारों की तैयारी सबसे पहले पक्की करो।"]], "commerce": [["'{c}' की परिभाषा के साथ क्या लिखने से उत्तर मज़बूत होता है?", "उसकी मुख्य विशेषताएँ बिंदुवार", "केवल परिभाषा दोहराना", "असंबंधित उदाहरण", "बिना बिंदु के लंबा वर्णन", "परिभाषा 'क्या है' बताती है, विशेषताएँ 'कैसी है' — दोनों मिलकर पूरा उत्तर बनता है।"], ["'{c}' के उद्देश्य लिखते समय क्या ध्यान दें?", "हर उद्देश्य व्यवहार से जुड़ा और स्पष्ट हो", "केवल एक उद्देश्य लिखें", "काल्पनिक उद्देश्य बनाएँ", "उद्देश्य छोड़ दें", "उद्देश्य वही मायने रखता है जो असल व्यवसाय में काम आए।"], ["दो अवधारणाओं में अंतर की सबसे अच्छी प्रस्तुति क्या है?", "तालिका में आधार-दर-आधार तुलना", "एक लंबी कहानी", "केवल एक अवधारणा का वर्णन", "बिना आधार के टिप्पणी", "वाणिज्य में अंतर हमेशा तालिका में सबसे साफ़ और अंक-योग्य होता है।"], ["'{c}' की प्रक्रिया के चरण लिखते समय क्या ज़रूरी है?", "चरणों को सही क्रम में, संक्षिप्त वर्णन के साथ", "क्रम उल्टा कर देना", "बीच के चरण छोड़ना", "केवल पहला चरण लिखना", "प्रक्रिया का अर्थ ही क्रम है — एक चरण उल्टा हुआ तो पूरी प्रक्रिया का अर्थ बदल जाता है।"], ["सिद्धांतों को समझने का सबसे अच्छा तरीका क्या है?", "हर सिद्धांत को एक व्यावहारिक उदाहरण से जोड़ना", "केवल नाम रटना", "उदाहरण बिना समझे लिखना", "सिद्धांत छोड़ देना", "उदाहरण सिद्धांत को जीवंत बना देता है — परीक्षा में भी वही सबसे ज़्यादा काम आता है।"], ["'{c}' का प्रारूप तैयार करते समय क्या करें?", "सभी स्तंभ सही क्रम और शीर्षक के साथ बनाएँ", "स्तंभ अनदेखे कर दें", "कोई भी क्रम चलाएँ", "प्रारूप ही न बनाएँ", "लेखाशास्त्र में प्रारूप ही आधा उत्तर है — गलत प्रारूप पर सारी मेहनत बेकार।"], ["जर्नल प्रविष्टि करने का मूल नियम क्या है?", "डेबिट और क्रेडिट के नियमों को खाते के प्रकार पर लागू करना", "हर खाते को डेबिट कर देना", "बिना नियम के लिखना", "रकम बदल देना", "हर प्रविष्टि के पीछे डेबिट-क्रेडिट का नियम है — प्रकार पहचानो, नियम अपने आप लगेगा।"], ["'{c}' का संख्यात्मक प्रश्न हल करने का सही क्रम क्या है?", "सूत्र, फिर मान रखना, फिर गणना, फिर सत्यापन", "सीधा उत्तर लिखना", "बिना सूत्र के गणना", "मान बदल देना", "सही क्रम और अंतिम सत्यापन — यही दो चीज़ें संख्यात्मक प्रश्न में पूरे अंक दिलाती हैं।"], ["लाभ और सीमाएँ लिखते समय संतुलन कैसे रखें?", "दोनों पक्ष बिंदुवार, बिना अतिरंजना के", "केवल लाभ लिखें", "केवल सीमाएँ लिखें", "अपनी राय थोप दें", "संतुलित उत्तर ही विश्वसनीय होता है — हर विषय के दोनों पक्ष होते हैं।"], ["'{c}' को प्रभावित करने वाले कारक गिनते समय क्या करें?", "कारक के साथ उसका प्रभाव भी एक पंक्ति में दें", "केवल कारक के नाम लिखें", "असंबंधित कारक लिखें", "कारक छोड़ दें", "कारक अकेला नाम नहीं होता — उसका असर बताने से ही उत्तर पूरा होता है।"], ["केस स्टडी के विश्लेषण की शुरुआत कहाँ से करें?", "पहले समस्या को पहचानो, फिर सिद्धांत लागू करो", "सीधे निष्कर्ष से", "कहानी दोहराने से", "बिना पढ़े उत्तर से", "केस स्टडी में पहले 'समस्या क्या है' — फिर उस पर अध्याय का सिद्धांत लागू होता है।"], ["'{c}' के प्रकारों का वर्गीकरण कैसे प्रस्तुत करें?", "प्रकार के साथ एक-एक उदाहरण देते हुए", "केवल प्रकारों के नाम", "बिना विभाजन के वर्णन", "प्रकार मिलाकर लिख दें", "वर्गीकरण उदाहरण के बिना अधूरा है — हर प्रकार का एक उदाहरण उसे पक्का कर देता है।"], ["गणना के बाद निष्कर्ष लिखना क्यों ज़रूरी है?", "आँकड़ा क्या कहता है, यह एक पंक्ति में स्पष्ट होता है", "केवल समय बिताने के लिए", "उत्तर लंबा करने के लिए", "इसका कोई महत्व नहीं", "बिना निष्कर्ष के आँकड़ा बेकार है — परीक्षक यही देखता है कि तुमने परिणाम को समझा या नहीं।"], ["'{c}' में होने वाली आम गलती से कैसे बचें?", "प्रारूप और डेबिट-क्रेडिट की जाँच अंत में ज़रूर करें", "जल्दी में हल करें", "जाँच छोड़ दें", "गलती छिपा दें", "वाणिज्य की अधिकांश गलतियाँ प्रारूप और डेबिट-क्रेडिट में होती हैं — एक जाँच सब सुधार देती है।"], ["तालिका के रूप में सारांश देने का फ़ायदा क्या है?", "पूरा अध्याय एक नज़र में दोहराया जा सकता है", "कोई फ़ायदा नहीं", "समय ज़्यादा लगता है", "अंक कटते हैं", "दोहराव के समय तालिका-सारांश पूरा अध्याय मिनटों में ताज़ा कर देता है।"], ["बोर्ड पैटर्न में '{c}' से सबसे संभावित प्रश्न-प्रकार कौन सा है?", "अंतर, प्रारूप और संख्यात्मक प्रश्न", "केवल एक-पंक्ति उत्तर", "सिर्फ़ परिभाषा रटने वाले प्रश्न", "कोई प्रश्न नहीं बनता", "हर वर्ष यही तीन प्रकार दोहराए जाते हैं — इनकी तैयारी सबसे पहले पक्की करो।"]], "sanskrit": [["'{c}' का हिंदी अनुवाद करते समय सबसे ज़रूरी क्या है?", "हर शब्द का अर्थ संदर्भ के अनुसार सही चुनना", "शब्द-दर-शब्द बिना अर्थ सोचे लिखना", "वाक्य का क्रम बदल देना", "अर्थ उल्टा लिख देना", "अनुवाद में शब्द नहीं, भाव का सही अर्थ संदर्भ से बनता है।"], ["'{c}' आधारित संस्कृत प्रश्नों के उत्तर कैसे दें?", "प्रश्न के भाव के अनुसार संक्षेप और स्पष्ट संस्कृत में", "बहुत लंबे वाक्य बनाकर", "केवल एक अक्षर में", "हिंदी में ही उत्तर देकर", "संस्कृत उत्तर छोटा और स्पष्ट हो तो व्याकरण की गलती की गुंजाइश भी कम रहती है।"], ["संधि-विच्छेद का अर्थ क्या है?", "जुड़े हुए शब्दों व वर्णों को नियम सहित अलग करना", "शब्द का विलोम लिखना", "वाक्य बदलना", "अर्थ लिखना", "संधि में दो तत्व जुड़ते हैं — विच्छेद उन्हें मूल रूप में अलग करके दिखाता है।"], ["समास-विग्रह में क्या किया जाता है?", "समासिक पद को खोलकर उसका संबंध स्पष्ट करना", "पद को और छोटा करना", "विलोम शब्द लिखना", "वाक्य बनाना", "विग्रह से पता चलता है कि समास के दोनों पद किस संबंध से जुड़े हैं।"], ["'{c}' से धातु-रूप छाँटते समय क्या पहचानो?", "धातु, लकार और पुरुष-वचन", "केवल शब्द का अर्थ", "केवल अंत का अक्षर", "कुछ भी नहीं", "धातु-रूप की पहचान यही तीन बातें हैं — इन्हें पकड़ने से रूप अपने आप सही बनता है।"], ["शब्द-रूप बनाने का आधार क्या होता है?", "लिंग, विभक्ति और वचन", "केवल अर्थ", "केवल उच्चारण", "वाक्य की लंबाई", "शब्द-रूप इन्हीं तीन पर टिका है — तीनों सही तो रूप सही।"], ["पर्यायवाची और विलोम शब्द सीखने का फ़ायदा क्या है?", "भाषा समृद्ध होती है और अनुवाद आसान होता है", "कोई फ़ायदा नहीं", "केवल रटने के लिए", "शब्द भूल जाते हैं", "जितने ज़्यादा शब्द, उतनी गहरी समझ — अनुवाद और उत्तर दोनों सुधरते हैं।"], ["श्लोक का भावार्थ लिखते समय क्या करें?", "पहले अनुवाद, फिर उसमें छिपा संदेश स्पष्ट करें", "केवल श्लोक दोहरा दें", "बिना अर्थ के टिप्पणी करें", "श्लोक उल्टा लिख दें", "भावार्थ का अर्थ है अर्थ और भाव दोनों — दोनों आएँ तभी श्लोक पूरी तरह समझ आता है।"], ["'{c}' में रिक्त स्थान की पूर्ति कैसे करें?", "वाक्य का भाव और व्याकरण (विभक्ति) दोनों देखकर", "कोई भी शब्द भरकर", "बिना पढ़े अनुमान से", "स्थान खाली छोड़कर", "सही शब्द वही बैठता है जो अर्थ में भी सही हो और व्याकरण में भी।"], ["विशेषण और विशेष्य की पहचान कैसे होती है?", "जो गुण बताए वह विशेषण, जिसका गुण बताए वह विशेष्य", "दोनों एक ही होते हैं", "केवल लंबे शब्द विशेष्य होते हैं", "इसका कोई नियम नहीं", "'कैसा या कितना' का जवाब देने वाला शब्द विशेषण है, और वह जिसके लिए आए वह विशेष्य।"], ["कारक-चिह्न पहचानने का सरल तरीका क्या है?", "क्रिया से प्रश्न करो — किसने, किसको, किससे, किसके लिए", "केवल चिह्न रट लो", "वाक्य छोड़ दो", "बिना प्रश्न के अनुमान", "हर कारक क्रिया से जुड़े प्रश्न का उत्तर है — प्रश्न सही तो कारक सही।"], ["उपसर्ग युक्त शब्द में उपसर्ग कहाँ होता है?", "धातु या शब्द से पहले जुड़कर अर्थ बदलता है", "शब्द के बाद में", "वाक्य के अंत में", "उपसर्ग होता ही नहीं", "'प्र', 'वि', 'सम' जैसे तत्व पहले जुड़ते हैं और मूल अर्थ को नया मोड़ देते हैं।"], ["'{c}' की घटनाओं को क्रमवार रखना क्यों ज़रूरी है?", "कथा का भाव और कारण-परिणाम स्पष्ट रहता है", "केवल सजावट के लिए", "इसका कोई महत्व नहीं", "क्रम बदलने से उत्तर बेहतर होता है", "कथा क्रम से ही जीती है — आगे-पीछे हुआ तो भाव ही बिगड़ जाता है।"], ["संस्कृत में पाँच वाक्य लिखते समय क्या ध्यान दें?", "सरल वाक्य, सही विभक्ति और वचन का मेल", "बहुत कठिन शब्द भर दें", "बड़े-बड़े वाक्य बनाएँ", "व्याकरण अनदेखा करें", "सरल और शुद्ध वाक्य ही अंक दिलाता है — कठिन शब्दों का बोझ गलती बढ़ाता है।"], ["अव्यय पद कौन से होते हैं?", "जो किसी भी स्थिति में नहीं बदलते — जैसे 'अत्र', 'सदा'", "जो हर वाक्य में बदलते हैं", "केवल क्रिया पद", "केवल संज्ञा पद", "अव्यय का अर्थ ही है जो बदले न हो — रूप हर जगह एक समान रहता है।"], ["बोर्ड पैटर्न में '{c}' से सबसे संभावित प्रश्न-प्रकार कौन सा है?", "अनुवाद, संधि-समास और भावार्थ आधारित प्रश्न", "केवल एक-अक्षर उत्तर", "सिर्फ़ रूप रटने वाले प्रश्न", "कोई प्रश्न नहीं बनता", "हर वर्ष इन्हीं तीन पर सबसे ज़्यादा ज़ोर रहता है — इनकी तैयारी सबसे पहले करो।"]]};
+function mkMCQ(q, correct, wrongs, exp, seed){
+  var opts = wrongs.slice(); var pos = Math.abs(seed) % 4; opts.splice(pos, 0, correct);
+  return {q:q, opts:opts, ans:pos, exp:exp};
+}
+function qbMCQs(sid, ci){
+  var s = QB_SUBJECTS[sid]; var ch = hiCh(s.chapters[ci]); var out = [];
+  var sameClass = Object.keys(QB_SUBJECTS).map(function(k){ return QB_SUBJECTS[k]; }).filter(function(x){ return x.cls===s.cls && x.name!==s.name; });
+  var wSub = sameClass.slice(0,3).map(function(x){ return x.hi; });
+  while(wSub.length<3) wSub.push("कोई अन्य विषय");
+  out.push(mkMCQ("‘"+ch+"’ अध्याय किस विषय में पढ़ा जाता है?", s.hi, wSub, "यह अध्याय "+hiCls(s.cls)+" के "+s.hi+" विषय का हिस्सा है — पहले विषय और अध्याय की पहचान ही तैयारी की सही शुरुआत है।", ci+1));
+  var otherCls = s.cls==="Class 12" ? ["Class 10","Class 9","Class 11"] : (s.cls==="Class 10" ? ["Class 12","Class 9","Class 11"] : ["Class 12","Class 10","Class 8"]);
+  out.push(mkMCQ("‘"+ch+"’ किस कक्षा और बोर्ड का अध्याय है?", hiCls(s.cls)+" — बिहार बोर्ड", otherCls.map(function(c){ return hiCls(c)+" — बिहार बोर्ड"; }), "यह सेट बिहार बोर्ड के "+hiCls(s.cls)+" पाठ्यक्रम के अनुसार तैयार किया गया है।", ci+2));
+  var n = ci+1;
+  out.push(mkMCQ(s.hi+" में ‘"+ch+"’ का अध्याय क्रमांक क्या है?", "अध्याय "+n, ["अध्याय "+(n===1?3:n-1), "अध्याय "+(n+2), "अध्याय "+(n+5)], "पाठ्यक्रम के क्रम में ‘"+ch+"’ अध्याय "+n+" है — क्रम याद रखने से दोहराव व्यवस्थित रहता है।", ci+3));
+  var tot = s.chapters.length;
+  out.push(mkMCQ(hiCls(s.cls)+" "+s.hi+" में कुल कितने अध्याय हैं (इस सेट के अनुसार)?", tot+" अध्याय", [(tot-2)+" अध्याय", (tot+2)+" अध्याय", (tot+4)+" अध्याय"], s.hi+" के कुल "+tot+" अध्याय हैं और हर अध्याय के 20-20 प्रश्न यहीं मिलते हैं।", ci+4));
+  var bank = MCQ_BANK[s.type] || MCQ_BANK.social;
+  bank.forEach(function(en, i){
+    out.push(mkMCQ(en[0].split("{c}").join(ch), en[1], [en[2], en[3], en[4]], en[5], ci*3 + i + 1));
+  });
+  return out.slice(0,20);
+}
+var quiz = null;
+function qzStopTimer(){ if(quiz && quiz.timer){ clearInterval(quiz.timer); quiz.timer = null; } }
+function qzIsHard(){ return quiz && ((quiz.idx+1) % 5 === 0); }
+function qzUpdateTop(){
+  if(!quiz) return;
+  var sc = document.getElementById("qzScore"); if(sc) sc.textContent = "स्कोर: " + quiz.right + " सही • " + quiz.done + " जवाब दिए";
+  var pg = document.getElementById("qzProg"); if(pg) pg.textContent = quiz.idx >= quiz.qs.length ? "पूरा हुआ" : ("प्रश्न " + (quiz.idx+1) + " / " + quiz.qs.length);
+  var bar = document.getElementById("qzBar"); if(bar) bar.style.width = Math.round((quiz.done / quiz.qs.length) * 100) + "%";
+}
+function qzRender(){
+  var stage = document.getElementById("qzStage"); if(!stage || !quiz) return;
+  var m = quiz.qs[quiz.idx]; quiz.answered = false;
+  var hard = qzIsHard();
+  var opts = m.opts.map(function(o, oi){ return '<button class="mcq-opt" data-oi="'+oi+'" onclick="qzPick('+oi+')"><span class="ol">'+["A","B","C","D"][oi]+'</span><span>'+o+'</span></button>'; }).join("");
+  var badge = hard ? '<div class="qz-hard">⭐ कठिन प्रश्न — जवाब के बाद 30 सेकंड का टाइमर चलेगा</div>' : '';
+  stage.innerHTML = '<div class="mcq-card qz-card qz-in" id="qzCard">' + badge
+    + '<p class="mcq-q"><span class="qn">प्रश्न '+(quiz.idx+1)+'.</span>'+m.q+'</p>'
+    + '<div class="mcq-opts">'+opts+'</div>'
+    + '<div class="qz-fb" id="qzFb"></div>'
+    + '<div class="qz-nextrow" id="qzNextRow"><button class="btn btn-primary" style="flex:1;padding:13px" onclick="qzNext()">'+(quiz.idx===quiz.qs.length-1 ? "परिणाम देखो →" : "अगला प्रश्न →")+'</button>'
+    + '<div class="qz-timer" id="qzTimerBox" style="display:none"><span class="qz-tnum" id="qzTNum">30</span><span>सेकंड में अगला प्रश्न<br>अपने आप आ जाएगा</span></div></div>'
+    + '<div class="qz-countbar" id="qzCountWrap" style="display:none"><div id="qzCountBar"></div></div></div>';
+  qzUpdateTop();
+  var mb = document.getElementById("chapterModalBox"); if(mb) mb.scrollTop = 0;
+}
+function qzPick(oi){
+  if(!quiz || quiz.answered) return; quiz.answered = true;
+  var m = quiz.qs[quiz.idx]; var isRight = (oi === m.ans);
+  if(isRight) quiz.right++; quiz.done++;
+  var card = document.getElementById("qzCard"); if(!card) return;
+  var btns = card.querySelectorAll(".mcq-opt");
+  btns.forEach(function(b){ b.disabled = true; });
+  btns[m.ans].classList.add("correct");
+  if(!isRight) btns[oi].classList.add("wrong");
+  var L = ["A","B","C","D"];
+  var fb = document.getElementById("qzFb");
+  if(isRight){
+    fb.className = "qz-fb ok";
+    fb.innerHTML = "<b>✔ सही जवाब!</b><br>सही जवाब: <b>"+L[m.ans]+") "+m.opts[m.ans]+"</b><br>💡 <b>यह सही क्यों है:</b> "+m.exp;
+  } else {
+    fb.className = "qz-fb bad";
+    fb.innerHTML = "<b>✘ गलत जवाब।</b><br>तुमने चुना: <b>"+L[oi]+") "+m.opts[oi]+"</b> — यह गलत है, क्योंकि यह विकल्प इस प्रश्न के सही तथ्य से मेल नहीं खाता।<br>सही जवाब: <b>"+L[m.ans]+") "+m.opts[m.ans]+"</b><br>💡 <b>सही जवाब क्यों सही है:</b> "+m.exp;
+  }
+  fb.style.display = "block";
+  var row = document.getElementById("qzNextRow"); if(row) row.classList.add("show");
+  qzUpdateTop();
+  if(qzIsHard()){ qzStartCountdown(); }
+}
+function qzStartCountdown(){
+  qzStopTimer(); if(!quiz) return; quiz.remain = 30;
+  var box = document.getElementById("qzTimerBox"); if(box) box.style.display = "flex";
+  var cw = document.getElementById("qzCountWrap"); if(cw) cw.style.display = "block";
+  var num = document.getElementById("qzTNum"); var bar = document.getElementById("qzCountBar");
+  if(num) num.textContent = "30"; if(bar) bar.style.width = "100%";
+  quiz.timer = setInterval(function(){
+    if(!quiz) return;
+    quiz.remain -= 1;
+    var n2 = document.getElementById("qzTNum"); var b2 = document.getElementById("qzCountBar");
+    if(n2) n2.textContent = Math.max(quiz.remain, 0);
+    if(b2) b2.style.width = (Math.max(quiz.remain,0)/30*100) + "%";
+    if(quiz.remain <= 0){ qzNext(); }
+  }, 1000);
+}
+function qzNext(){
+  qzStopTimer(); if(!quiz || !quiz.answered && quiz.idx < quiz.qs.length && document.getElementById("qzCard") && !document.getElementById("qzFinalBox")) { /* allow only after answer or on final */ }
+  if(!quiz) return;
+  var card = document.getElementById("qzCard");
+  var go = function(){ quiz.idx++; if(quiz.idx >= quiz.qs.length){ qzFinal(); } else { qzRender(); } };
+  if(card && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    card.classList.add("qz-out"); setTimeout(go, 280);
+  } else { go(); }
+}
+function qzRetry(){ if(quiz) openChapter(quiz.sid, quiz.ci); }
+function qzDownload(){ if(quiz) downloadChapter(quiz.sid, quiz.ci); }
+function qzFinal(){
+  qzStopTimer(); if(!quiz) return;
+  var stage = document.getElementById("qzStage"); if(!stage) return;
+  var total = quiz.qs.length; var pct = Math.round(quiz.right/total*100);
+  var msg = pct>=80 ? "बहुत बढ़िया! यह अध्याय अच्छी तरह तैयार है।" : (pct>=50 ? "अच्छी कोशिश! गलत हुए प्रश्नों की व्याख्या दोबारा पढ़कर फिर प्रयास करो।" : "कोई बात नहीं — व्याख्याएँ पढ़कर अध्याय दोबारा पढ़ो और फिर प्रयास करो, स्कोर ज़रूर बढ़ेगा।");
+  stage.innerHTML = '<div class="qz-finalbox qz-card qz-in" id="qzFinalBox"><div style="font-size:40px">🏁</div><h3 style="font-size:22px;margin:8px 0">सेट पूरा!</h3><p style="margin:0 0 6px">तुमने '+total+' में से <b>'+quiz.right+' सही</b> जवाब दिए ('+pct+'%)।</p><p style="color:var(--muted);margin:0 0 14px">'+msg+'</p><button class="btn btn-primary" style="width:100%;padding:13px;margin-bottom:8px" onclick="qzRetry()">🔄 दोबारा प्रयास करो</button><button class="btn btn-ghost" style="width:100%;padding:13px" onclick="qzDownload()">⬇ पूरा सेट डाउनलोड करो (उत्तर + व्याख्या सहित)</button></div>';
+  qzUpdateTop();
+  var mb = document.getElementById("chapterModalBox"); if(mb) mb.scrollTop = 0;
+}
+
+var CHAPTER_HI = {"Electric Charges and Fields": "विद्युत आवेश और क्षेत्र", "Electrostatic Potential and Capacitance": "स्थिरवैद्युत विभव और धारिता", "Current Electricity": "विद्युत धारा", "Moving Charges and Magnetism": "गतिमान आवेश और चुंबकत्व", "Magnetism and Matter": "चुंबकत्व और पदार्थ", "Electromagnetic Induction": "विद्युतचुंबकीय प्रेरण", "Alternating Current": "प्रत्यावर्ती धारा", "Electromagnetic Waves": "विद्युतचुंबकीय तरंगें", "Ray Optics and Optical Instruments": "किरण प्रकाशिकी और प्रकाशिक यंत्र", "Wave Optics": "तरंग प्रकाशिकी", "Dual Nature of Radiation and Matter": "विकिरण और पदार्थ की द्वैत प्रकृति", "Atoms": "परमाणु", "Nuclei": "नाभिक", "Semiconductor Electronics": "अर्धचालक इलेक्ट्रॉनिकी", "Solutions": "विलयन", "Electrochemistry": "विद्युत रसायन", "Chemical Kinetics": "रासायनिक गतिकी", "The p-Block Elements": "पी-ब्लॉक के तत्व", "The d- and f-Block Elements": "डी- और एफ-ब्लॉक के तत्व", "Coordination Compounds": "उपसहसंयोजक यौगिक", "Haloalkanes and Haloarenes": "हैलोएल्केन और हैलोएरीन", "Alcohols, Phenols and Ethers": "अल्कोहल, फीनॉल और ईथर", "Aldehydes, Ketones and Carboxylic Acids": "एल्डिहाइड, कीटोन और कार्बोक्सिलिक अम्ल", "Amines": "ऐमीन", "Biomolecules": "जैव अणु", "Sexual Reproduction in Flowering Plants": "पुष्पी पौधों में लैंगिक जनन", "Human Reproduction": "मानव जनन", "Reproductive Health": "जनन स्वास्थ्य", "Principles of Inheritance and Variation": "वंशागति और विविधता के सिद्धांत", "Molecular Basis of Inheritance": "वंशागति का आणविक आधार", "Evolution": "जैव विकास", "Human Health and Disease": "मानव स्वास्थ्य और रोग", "Biotechnology: Principles and Processes": "जैव प्रौद्योगिकी: सिद्धांत और प्रक्रियाएँ", "Biotechnology and Its Applications": "जैव प्रौद्योगिकी और उसके अनुप्रयोग", "Organisms and Populations": "जीव और जनसंख्या", "Ecosystem": "पारितंत्र", "Biodiversity and Conservation": "जैव विविधता और संरक्षण", "Relations and Functions": "संबंध और फलन", "Inverse Trigonometric Functions": "प्रतिलोम त्रिकोणमितीय फलन", "Matrices": "आव्यूह", "Determinants": "सारणिक", "Continuity and Differentiability": "संततता और अवकलनीयता", "Application of Derivatives": "अवकलज के अनुप्रयोग", "Integrals": "समाकलन", "Application of Integrals": "समाकलन के अनुप्रयोग", "Differential Equations": "अवकल समीकरण", "Vector Algebra": "सदिश बीजगणित", "Three Dimensional Geometry": "त्रि-विमीय ज्यामिति", "Linear Programming": "रैखिक प्रोग्रामन", "Probability": "प्रायिकता", "Indian Civilization and Culture": "भारतीय सभ्यता और संस्कृति", "Bharat is My Home": "भारत मेरा घर है", "A Pinch of Snuff": "एक चुटकी नसवार", "I Have a Dream": "मेरा एक सपना है", "Ideas That Have Helped Mankind": "विचार जिन्होंने मानवता की मदद की", "The Artist": "कलाकार", "A Child is Born": "एक बच्चे का जन्म", "How Free is the Press": "प्रेस कितनी स्वतंत्र है", "The Earth": "पृथ्वी", "India Through a Traveller’s Eye": "एक यात्री की नज़र से भारत", "Song of Myself": "स्वयं का गीत", "Snake": "साँप", "Ode to Autumn": "शरद ऋतु के प्रति गीत", "The Soldier": "सैनिक", "Macavity: The Mystery Cat": "मैकाविटी: रहस्यमयी बिल्ली", "Fire-Hymn": "अग्नि-स्तोत्र", "My Grandmother’s House": "मेरी दादी का घर", "Now the Leaves Are Falling Fast": "अब पत्ते तेज़ी से गिर रहे हैं", "Bricks, Beads and Bones (Harappan Civilisation)": "ईंटें, मनके और अस्थियाँ (हड़प्पा सभ्यता)", "Kings, Farmers and Towns": "राजा, किसान और नगर", "Kinship, Caste and Class": "बंधुत्व, जाति और वर्ग", "Thinkers, Beliefs and Buildings": "विचारक, विश्वास और इमारतें", "Through the Eyes of Travellers": "यात्रियों के नज़रिए से", "Bhakti-Sufi Traditions": "भक्ति-सूफ़ी परंपराएँ", "An Imperial Capital: Vijayanagara": "एक साम्राज्य की राजधानी: विजयनगर", "Peasants, Zamindars and the State": "किसान, ज़मींदार और राज्य", "Colonialism and the Countryside": "उपनिवेशवाद और ग्रामीण समाज", "Rebels and the Raj (1857)": "विद्रोही और राज (1857)", "Colonial Cities": "औपनिवेशिक नगर", "Mahatma Gandhi and the Nationalist Movement": "महात्मा गांधी और राष्ट्रवादी आंदोलन", "Understanding Partition": "विभाजन को समझना", "Framing the Constitution": "संविधान का निर्माण", "Human Geography: Nature and Scope": "मानव भूगोल: प्रकृति और क्षेत्र", "The World Population": "विश्व जनसंख्या", "Primary Activities": "प्राथमिक क्रियाएँ", "Secondary Activities": "द्वितीयक क्रियाएँ", "Tertiary and Quaternary Activities": "तृतीयक और चतुर्थक क्रियाएँ", "Transport and Communication": "परिवहन और संचार", "International Trade": "अंतर्राष्ट्रीय व्यापार", "Human Settlements": "मानव बस्तियाँ", "Population: India": "जनसंख्या: भारत", "Migration: India": "प्रवास: भारत", "Human Development: India": "मानव विकास: भारत", "Land Resources and Agriculture: India": "भू-संसाधन और कृषि: भारत", "Water Resources: India": "जल संसाधन: भारत", "Mineral and Energy Resources: India": "खनिज और ऊर्जा संसाधन: भारत", "Manufacturing Industries: India": "विनिर्माण उद्योग: भारत", "Planning and Sustainable Development": "नियोजन और सतत विकास", "The Cold War Era": "शीत युद्ध का दौर", "The End of Bipolarity": "द्विध्रुवीयता का अंत", "US Hegemony in World Politics": "विश्व राजनीति में अमेरिकी वर्चस्व", "Alternative Centres of Power": "शक्ति के वैकल्पिक केंद्र", "Contemporary South Asia": "समकालीन दक्षिण एशिया", "International Organisations": "अंतर्राष्ट्रीय संगठन", "Security in the Contemporary World": "समकालीन विश्व में सुरक्षा", "Environment and Natural Resources": "पर्यावरण और प्राकृतिक संसाधन", "Globalisation": "वैश्वीकरण", "Challenges of Nation Building": "राष्ट्र निर्माण की चुनौतियाँ", "Era of One-Party Dominance": "एक दल के प्रभुत्व का दौर", "Politics of Planned Development": "नियोजित विकास की राजनीति", "India’s External Relations": "भारत के विदेश संबंध", "Challenges to and Restoration of the Congress System": "कांग्रेस प्रणाली की चुनौतियाँ और पुनर्स्थापना", "Crisis of the Democratic Order": "लोकतांत्रिक व्यवस्था का संकट", "Regional Aspirations": "क्षेत्रीय आकांक्षाएँ", "Recent Developments in Indian Politics": "भारतीय राजनीति में नए बदलाव", "Introduction to Macroeconomics": "समष्टि अर्थशास्त्र का परिचय", "National Income Accounting": "राष्ट्रीय आय लेखांकन", "Money and Banking": "मुद्रा और बैंकिंग", "Determination of Income and Employment": "आय और रोज़गार का निर्धारण", "Government Budget and the Economy": "सरकारी बजट और अर्थव्यवस्था", "Open Economy Macroeconomics": "खुली अर्थव्यवस्था का समष्टि अर्थशास्त्र", "Indian Economy 1950–1990": "भारतीय अर्थव्यवस्था 1950–1990", "Liberalisation, Privatisation and Globalisation": "उदारीकरण, निजीकरण और वैश्वीकरण", "Poverty": "निर्धनता", "Human Capital Formation in India": "भारत में मानव पूंजी निर्माण", "Rural Development": "ग्रामीण विकास", "Employment: Growth, Informalisation and Other Issues": "रोज़गार: वृद्धि, अनौपचारिकता और अन्य मुद्दे", "Infrastructure": "आधारिक संरचना", "Environment and Sustainable Development": "पर्यावरण और सतत विकास", "Comparative Development Experiences of India and Its Neighbours": "भारत और उसके पड़ोसियों के तुलनात्मक विकास अनुभव", "Accounting for Partnership: Basic Concepts": "साझेदारी के लिए लेखांकन: मूल अवधारणाएँ", "Goodwill: Nature and Valuation": "ख्याति: प्रकृति और मूल्यांकन", "Reconstitution of a Partnership Firm: Admission of a Partner": "साझेदारी फर्म का पुनर्गठन: नए साझेदार का प्रवेश", "Retirement and Death of a Partner": "साझेदार की सेवानिवृत्ति और मृत्यु", "Dissolution of Partnership Firm": "साझेदारी फर्म का विघटन", "Accounting for Share Capital": "अंश पूंजी के लिए लेखांकन", "Issue and Redemption of Debentures": "ऋणपत्रों का निर्गमन और मोचन", "Analysis of Financial Statements": "वित्तीय विवरणों का विश्लेषण", "Ratio Analysis": "अनुपात विश्लेषण", "Cash Flow Statement": "रोकड़ प्रवाह विवरण", "Nature and Significance of Management": "प्रबंधन की प्रकृति और महत्व", "Principles of Management": "प्रबंधन के सिद्धांत", "Business Environment": "व्यावसायिक पर्यावरण", "Planning": "नियोजन", "Organising": "संगठन", "Staffing": "नियुक्तिकरण", "Directing": "निर्देशन", "Controlling": "नियंत्रण", "Financial Management": "वित्तीय प्रबंधन", "Financial Markets": "वित्तीय बाज़ार", "Marketing": "विपणन", "Consumer Protection": "उपभोक्ता संरक्षण", "A Letter to God": "ईश्वर को एक पत्र", "Nelson Mandela: Long Walk to Freedom": "नेल्सन मंडेला: स्वतंत्रता की लंबी यात्रा", "Two Stories About Flying": "उड़ान के बारे में दो कहानियाँ", "From the Diary of Anne Frank": "ऐनी फ्रैंक की डायरी से", "Glimpses of India": "भारत की झलकियाँ", "Mijbil the Otter": "मिजबिल ऊदबिलाव", "Madam Rides the Bus": "मैडम बस की सवारी करती हैं", "The Sermon at Benares": "बनारस का उपदेश", "The Proposal": "प्रस्ताव", "Dust of Snow": "बर्फ की धूल", "Fire and Ice": "आग और बर्फ", "A Tiger in the Zoo": "चिड़ियाघर में एक बाघ", "Amanda!": "अमांडा!", "The Trees": "पेड़", "Fog": "कोहरा", "For Anne Gregory": "ऐनी ग्रेगरी के लिए", "Real Numbers": "वास्तविक संख्याएँ", "Polynomials": "बहुपद", "Pair of Linear Equations in Two Variables": "दो चरों वाले रैखिक समीकरण युग्म", "Quadratic Equations": "द्विघात समीकरण", "Arithmetic Progressions": "समांतर श्रेढ़ियाँ", "Triangles": "त्रिभुज", "Coordinate Geometry": "निर्देशांक ज्यामिति", "Introduction to Trigonometry": "त्रिकोणमिति का परिचय", "Some Applications of Trigonometry": "त्रिकोणमिति के कुछ अनुप्रयोग", "Circles": "वृत्त", "Areas Related to Circles": "वृत्तों से संबंधित क्षेत्रफल", "Surface Areas and Volumes": "पृष्ठीय क्षेत्रफल और आयतन", "Statistics": "सांख्यिकी", "Chemical Reactions and Equations": "रासायनिक अभिक्रियाएँ और समीकरण", "Acids, Bases and Salts": "अम्ल, क्षारक और लवण", "Metals and Non-metals": "धातु और अधातु", "Carbon and Its Compounds": "कार्बन और उसके यौगिक", "Life Processes": "जैव प्रक्रम", "Control and Coordination": "नियंत्रण और समन्वय", "How Do Organisms Reproduce?": "जीव जनन कैसे करते हैं?", "Heredity": "आनुवंशिकता", "Light: Reflection and Refraction": "प्रकाश: परावर्तन और अपवर्तन", "The Human Eye and the Colourful World": "मानव नेत्र और रंग-बिरंगा संसार", "Electricity": "विद्युत", "Magnetic Effects of Electric Current": "विद्युत धारा के चुंबकीय प्रभाव", "Our Environment": "हमारा पर्यावरण", "The Rise of Nationalism in Europe": "यूरोप में राष्ट्रवाद का उदय", "Nationalism in India": "भारत में राष्ट्रवाद", "The Making of a Global World": "वैश्विक विश्व का बनना", "The Age of Industrialisation": "औद्योगीकरण का युग", "Print Culture and the Modern World": "मुद्रण संस्कृति और आधुनिक विश्व", "Resources and Development": "संसाधन और विकास", "Forest and Wildlife Resources": "वन और वन्यजीव संसाधन", "Water Resources": "जल संसाधन", "Agriculture": "कृषि", "Minerals and Energy Resources": "खनिज और ऊर्जा संसाधन", "Manufacturing Industries": "विनिर्माण उद्योग", "Lifelines of National Economy": "राष्ट्रीय अर्थव्यवस्था की जीवन रेखाएँ", "Power Sharing": "सत्ता की साझेदारी", "Federalism": "संघवाद", "Gender, Religion and Caste": "लिंग, धर्म और जाति", "Political Parties": "राजनीतिक दल", "Outcomes of Democracy": "लोकतंत्र के परिणाम", "Development": "विकास", "Sectors of the Indian Economy": "भारतीय अर्थव्यवस्था के क्षेत्रक", "Money and Credit": "मुद्रा और साख", "Globalisation and the Indian Economy": "वैश्वीकरण और भारतीय अर्थव्यवस्था", "Consumer Rights": "उपभोक्ता अधिकार", "The Fun They Had": "उन्होंने जो मज़ा किया", "The Sound of Music": "संगीत की ध्वनि", "The Little Girl": "छोटी लड़की", "A Truly Beautiful Mind": "एक सचमुच सुंदर मन", "The Snake and the Mirror": "साँप और दर्पण", "My Childhood": "मेरा बचपन", "Reach for the Top": "शिखर तक पहुँचो", "Kathmandu": "काठमांडू", "If I Were You": "अगर मैं तुम होता", "The Road Not Taken": "न लिया गया रास्ता", "Wind": "हवा", "Rain on the Roof": "छत पर बारिश", "The Lake Isle of Innisfree": "इनिस्फ्री का झील द्वीप", "A Legend of the Northland": "उत्तरी भूमि की एक कथा", "No Men Are Foreign": "कोई मनुष्य विदेशी नहीं है", "On Killing a Tree": "एक पेड़ को मारने पर", "A Slumber Did My Spirit Seal": "एक नींद ने मेरी आत्मा को बंद कर दिया", "Number Systems": "संख्या पद्धतियाँ", "Linear Equations in Two Variables": "दो चरों वाले रैखिक समीकरण", "Introduction to Euclid’s Geometry": "यूक्लिड की ज्यामिति का परिचय", "Lines and Angles": "रेखाएँ और कोण", "Quadrilaterals": "चतुर्भुज", "Heron’s Formula": "हीरोन का सूत्र", "Matter in Our Surroundings": "हमारे आस-पास के पदार्थ", "Is Matter Around Us Pure?": "क्या हमारे आस-पास के पदार्थ शुद्ध हैं?", "Atoms and Molecules": "परमाणु और अणु", "Structure of the Atom": "परमाणु की संरचना", "The Fundamental Unit of Life": "जीवन की मौलिक इकाई", "Tissues": "ऊतक", "Motion": "गति", "Force and Laws of Motion": "बल और गति के नियम", "Gravitation": "गुरुत्वाकर्षण", "Work and Energy": "कार्य और ऊर्जा", "Sound": "ध्वनि", "Improvement in Food Resources": "खाद्य संसाधनों में सुधार", "The French Revolution": "फ्रांसीसी क्रांति", "Socialism in Europe and the Russian Revolution": "यूरोप में समाजवाद और रूसी क्रांति", "Nazism and the Rise of Hitler": "नात्सीवाद और हिटलर का उदय", "Forest Society and Colonialism": "वन समाज और उपनिवेशवाद", "Pastoralists in the Modern World": "आधुनिक विश्व में चरवाहे", "India: Size and Location": "भारत: आकार और स्थिति", "Physical Features of India": "भारत का भौतिक स्वरूप", "Drainage": "अपवाह", "Climate": "जलवायु", "Natural Vegetation and Wildlife": "प्राकृतिक वनस्पति और वन्यजीव", "Population": "जनसंख्या", "What Is Democracy? Why Democracy?": "लोकतंत्र क्या है? लोकतंत्र क्यों?", "Constitutional Design": "संवैधानिक निर्माण", "Electoral Politics": "चुनावी राजनीति", "Working of Institutions": "संस्थाओं का कामकाज", "Democratic Rights": "लोकतांत्रिक अधिकार", "The Story of Village Palampur": "पालमपुर गाँव की कहानी", "People as Resource": "संसाधन के रूप में लोग", "Poverty as a Challenge": "चुनौती के रूप में निर्धनता", "Food Security in India": "भारत में खाद्य सुरक्षा"};
+function hiCh(ch){ return CHAPTER_HI[ch] || ch; }
+function hiCls(cls){ var m=String(cls).match(/\d+/); return 'कक्षा '+(m?m[0]:cls); }
+var QB_SUBJECTS = {
+s12phy:{cls:"Class 12",name:"Physics",hi:"भौतिकी",type:"science",color:"#5B4CAD",chapters:["Electric Charges and Fields","Electrostatic Potential and Capacitance","Current Electricity","Moving Charges and Magnetism","Magnetism and Matter","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics and Optical Instruments","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics"]},
+s12chem:{cls:"Class 12",name:"Chemistry",hi:"रसायन विज्ञान",type:"science",color:"#0B6B57",chapters:["Solutions","Electrochemistry","Chemical Kinetics","The p-Block Elements","The d- and f-Block Elements","Coordination Compounds","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules"]},
+s12bio:{cls:"Class 12",name:"Biology",hi:"जीव विज्ञान",type:"science",color:"#2E7D32",chapters:["Sexual Reproduction in Flowering Plants","Human Reproduction","Reproductive Health","Principles of Inheritance and Variation","Molecular Basis of Inheritance","Evolution","Human Health and Disease","Biotechnology: Principles and Processes","Biotechnology and Its Applications","Organisms and Populations","Ecosystem","Biodiversity and Conservation"]},
+s12math:{cls:"Class 12",name:"Maths",hi:"गणित",type:"maths",color:"#8E44AD",chapters:["Relations and Functions","Inverse Trigonometric Functions","Matrices","Determinants","Continuity and Differentiability","Application of Derivatives","Integrals","Application of Integrals","Differential Equations","Vector Algebra","Three Dimensional Geometry","Linear Programming","Probability"]},
+s12hin:{cls:"Class 12",name:"Hindi",hi:"हिंदी",type:"hindi",color:"#C0392B",chapters:["बातचीत","उसने कहा था","संपूर्ण क्रांति","अर्धनारीश्वर","रोज़","एक लेख और एक पत्र","ओ सदानीरा","सिपाही की माँ","प्रगीत और समाज","जूठन","हँसते हुए मेरा अकेलापन","तिरिछ","शिक्षा","सूरदास के पद","तुलसीदास के पद","मलिक मुहम्मद जायसी — कड़बक","विद्यापति के पद"]},
+s12eng:{cls:"Class 12",name:"English",hi:"अंग्रेज़ी",type:"english",color:"#1D5FA8",chapters:["Indian Civilization and Culture","Bharat is My Home","A Pinch of Snuff","I Have a Dream","Ideas That Have Helped Mankind","The Artist","A Child is Born","How Free is the Press","The Earth","India Through a Traveller’s Eye","Song of Myself","Snake","Ode to Autumn","The Soldier","Macavity: The Mystery Cat","Fire-Hymn","My Grandmother’s House","Now the Leaves Are Falling Fast"]},
+s12his:{cls:"Class 12",name:"History",hi:"इतिहास",type:"social",color:"#B7791F",chapters:["Bricks, Beads and Bones (Harappan Civilisation)","Kings, Farmers and Towns","Kinship, Caste and Class","Thinkers, Beliefs and Buildings","Through the Eyes of Travellers","Bhakti-Sufi Traditions","An Imperial Capital: Vijayanagara","Peasants, Zamindars and the State","Colonialism and the Countryside","Rebels and the Raj (1857)","Colonial Cities","Mahatma Gandhi and the Nationalist Movement","Understanding Partition","Framing the Constitution"]},
+s12geo:{cls:"Class 12",name:"Geography",hi:"भूगोल",type:"social",color:"#1D5FA8",chapters:["Human Geography: Nature and Scope","The World Population","Primary Activities","Secondary Activities","Tertiary and Quaternary Activities","Transport and Communication","International Trade","Human Settlements","Population: India","Migration: India","Human Development: India","Land Resources and Agriculture: India","Water Resources: India","Mineral and Energy Resources: India","Manufacturing Industries: India","Planning and Sustainable Development"]},
+s12pol:{cls:"Class 12",name:"Political Science",hi:"राजनीति विज्ञान",type:"social",color:"#5B4CAD",chapters:["The Cold War Era","The End of Bipolarity","US Hegemony in World Politics","Alternative Centres of Power","Contemporary South Asia","International Organisations","Security in the Contemporary World","Environment and Natural Resources","Globalisation","Challenges of Nation Building","Era of One-Party Dominance","Politics of Planned Development","India’s External Relations","Challenges to and Restoration of the Congress System","Crisis of the Democratic Order","Regional Aspirations","Recent Developments in Indian Politics"]},
+s12eco:{cls:"Class 12",name:"Economics",hi:"अर्थशास्त्र",type:"social",color:"#0B6B57",chapters:["Introduction to Macroeconomics","National Income Accounting","Money and Banking","Determination of Income and Employment","Government Budget and the Economy","Open Economy Macroeconomics","Indian Economy 1950–1990","Liberalisation, Privatisation and Globalisation","Poverty","Human Capital Formation in India","Rural Development","Employment: Growth, Informalisation and Other Issues","Infrastructure","Environment and Sustainable Development","Comparative Development Experiences of India and Its Neighbours"]},
+s12acc:{cls:"Class 12",name:"Accountancy",hi:"लेखाशास्त्र",type:"commerce",color:"#B7791F",chapters:["Accounting for Partnership: Basic Concepts","Goodwill: Nature and Valuation","Reconstitution of a Partnership Firm: Admission of a Partner","Retirement and Death of a Partner","Dissolution of Partnership Firm","Accounting for Share Capital","Issue and Redemption of Debentures","Analysis of Financial Statements","Ratio Analysis","Cash Flow Statement"]},
+s12bst:{cls:"Class 12",name:"Business Studies",hi:"व्यवसाय अध्ययन",type:"commerce",color:"#1D5FA8",chapters:["Nature and Significance of Management","Principles of Management","Business Environment","Planning","Organising","Staffing","Directing","Controlling","Financial Management","Financial Markets","Marketing","Consumer Protection"]},
+s10hin:{cls:"Class 10",name:"Hindi",hi:"हिंदी",type:"hindi",color:"#C0392B",chapters:["सूरदास के पद","राम-लक्ष्मण-परशुराम संवाद","आत्मकथ्य","उत्साह","अट नहीं रही है","यह दंतुरित मुसकान","छाया मत छूना","कन्यादान","संगतकार","बड़े भाई साहब","डायरी का एक पन्ना","तताँरा-वामीरो कथा","तीसरी कसम","अब कहाँ दूसरे के दुख से दुखी होने वाले","पतझर में टूटी पत्तियाँ","कारतूस"]},
+s10eng:{cls:"Class 10",name:"English",hi:"अंग्रेज़ी",type:"english",color:"#1D5FA8",chapters:["A Letter to God","Nelson Mandela: Long Walk to Freedom","Two Stories About Flying","From the Diary of Anne Frank","Glimpses of India","Mijbil the Otter","Madam Rides the Bus","The Sermon at Benares","The Proposal","Dust of Snow","Fire and Ice","A Tiger in the Zoo","Amanda!","The Trees","Fog","For Anne Gregory"]},
+s10math:{cls:"Class 10",name:"Maths",hi:"गणित",type:"maths",color:"#8E44AD",chapters:["Real Numbers","Polynomials","Pair of Linear Equations in Two Variables","Quadratic Equations","Arithmetic Progressions","Triangles","Coordinate Geometry","Introduction to Trigonometry","Some Applications of Trigonometry","Circles","Areas Related to Circles","Surface Areas and Volumes","Statistics","Probability"]},
+s10sci:{cls:"Class 10",name:"Science",hi:"विज्ञान",type:"science",color:"#0B6B57",chapters:["Chemical Reactions and Equations","Acids, Bases and Salts","Metals and Non-metals","Carbon and Its Compounds","Life Processes","Control and Coordination","How Do Organisms Reproduce?","Heredity","Light: Reflection and Refraction","The Human Eye and the Colourful World","Electricity","Magnetic Effects of Electric Current","Our Environment"]},
+s10sst:{cls:"Class 10",name:"Social Science",hi:"सामाजिक विज्ञान",type:"social",color:"#B7791F",chapters:["The Rise of Nationalism in Europe","Nationalism in India","The Making of a Global World","The Age of Industrialisation","Print Culture and the Modern World","Resources and Development","Forest and Wildlife Resources","Water Resources","Agriculture","Minerals and Energy Resources","Manufacturing Industries","Lifelines of National Economy","Power Sharing","Federalism","Gender, Religion and Caste","Political Parties","Outcomes of Democracy","Development","Sectors of the Indian Economy","Money and Credit","Globalisation and the Indian Economy","Consumer Rights"]},
+s10san:{cls:"Class 10",name:"Sanskrit",hi:"संस्कृत",type:"sanskrit",color:"#E86A17",chapters:["शुचिपर्यावरणम्","बुद्धिर्बलवती सदा","शिशुलालनम्","जननी तुल्यवत्सला","जय भारत","सुभाषितानि","सौहार्दं प्रकृतेः शोभा","विचित्रः साक्षी","सूक्तयः","भूकंपविभीषिका","प्राणेभ्योऽपि प्रियः सुहृद्","अनयोक्त्यः"]},
+s9hin:{cls:"Class 9",name:"Hindi",hi:"हिंदी",type:"hindi",color:"#C0392B",chapters:["दो बैलों की कथा","ल्हासा की ओर","उपभोक्तावाद की संस्कृति","साँवले सपनों की याद","नाना साहब की पुत्री देवी मैना को भस्म कर दिया गया","प्रेमचंद के फटे जूते","मेरे बचपन के दिन","बच्चे काम पर जा रहे हैं","साखियाँ एवं सबद","वाख","सवैये","कैदी और कोकिला","ग्राम श्री","चंद्र गहना से लौटती बेर","मेघ आए","यमराज की दिशा"]},
+s9eng:{cls:"Class 9",name:"English",hi:"अंग्रेज़ी",type:"english",color:"#1D5FA8",chapters:["The Fun They Had","The Sound of Music","The Little Girl","A Truly Beautiful Mind","The Snake and the Mirror","My Childhood","Reach for the Top","Kathmandu","If I Were You","The Road Not Taken","Wind","Rain on the Roof","The Lake Isle of Innisfree","A Legend of the Northland","No Men Are Foreign","On Killing a Tree","A Slumber Did My Spirit Seal"]},
+s9math:{cls:"Class 9",name:"Maths",hi:"गणित",type:"maths",color:"#8E44AD",chapters:["Number Systems","Polynomials","Coordinate Geometry","Linear Equations in Two Variables","Introduction to Euclid’s Geometry","Lines and Angles","Triangles","Quadrilaterals","Circles","Heron’s Formula","Surface Areas and Volumes","Statistics"]},
+s9sci:{cls:"Class 9",name:"Science",hi:"विज्ञान",type:"science",color:"#0B6B57",chapters:["Matter in Our Surroundings","Is Matter Around Us Pure?","Atoms and Molecules","Structure of the Atom","The Fundamental Unit of Life","Tissues","Motion","Force and Laws of Motion","Gravitation","Work and Energy","Sound","Improvement in Food Resources"]},
+s9sst:{cls:"Class 9",name:"Social Science",hi:"सामाजिक विज्ञान",type:"social",color:"#B7791F",chapters:["The French Revolution","Socialism in Europe and the Russian Revolution","Nazism and the Rise of Hitler","Forest Society and Colonialism","Pastoralists in the Modern World","India: Size and Location","Physical Features of India","Drainage","Climate","Natural Vegetation and Wildlife","Population","What Is Democracy? Why Democracy?","Constitutional Design","Electoral Politics","Working of Institutions","Democratic Rights","The Story of Village Palampur","People as Resource","Poverty as a Challenge","Food Security in India"]},
+s9san:{cls:"Class 9",name:"Sanskrit",hi:"संस्कृत",type:"sanskrit",color:"#E86A17",chapters:["भारतीवसन्तगीतिः","स्वर्णकाकः","गोदोहनम्","कल्पतरुः","सूक्तिमौक्तिकम्","भ्रान्तो बालः","लौहतुला","सिकतासेतुः","जटायोः शौर्यम्","पर्यावरणम्","वाङ्मनःप्राणस्वरूपम्"]}
+};
+var QB_STREAMS_12 = {
+ "Science": ["s12phy","s12chem","s12bio","s12math","s12hin","s12eng"],
+ "Arts": ["s12hin","s12eng","s12his","s12geo","s12pol","s12eco"],
+ "Commerce": ["s12acc","s12bst","s12eco","s12eng","s12math"]
+};
+var QB_STREAM_COLORS = {"Science":"#1D5FA8","Arts":"#E86A17","Commerce":"#B7791F"};
+var QB_CLASSES = [
+ {grid:"grid10", accent:"#C0392B", subjects:["s10hin","s10eng","s10math","s10sci","s10sst","s10san"]},
+ {grid:"grid9", accent:"#BE185D", subjects:["s9hin","s9eng","s9math","s9sci","s9sst","s9san"]}
+];
+var qbInst = 0;
+function qbSubjectCard(sid, accent){
+  var s = QB_SUBJECTS[sid]; qbInst++;
+  var ac = accent || s.color;
+  var inst = "inst"+qbInst;
+  var chaptersHtml = s.chapters.map(function(ch,i){
+    return '<div class="chapter-row"><span class="chapter-name"><b>अध्याय '+(i+1)+'.</b> '+hiCh(ch)+'</span><span class="chapter-actions"><span class="chapter-meta">20 प्रश्न</span><button class="btn-mini" data-qb-view="'+sid+'" data-ci="'+i+'">प्रश्न शुरू करो</button><button class="btn-mini btn-mini-dl" data-qb-dl="'+sid+'" data-ci="'+i+'">⬇ सेट</button></span></div>';
+  }).join("");
+  return '<article class="subject-card" style="border-top:4px solid '+ac+'">'
+    + '<div class="subject-head"><span class="subject-ic" style="background:'+ac+'">'+s.hi.charAt(0)+'</span><div><h3>'+s.hi+'</h3><p>'+s.chapters.length+' अध्याय • '+(s.chapters.length*20)+' प्रश्न • 4 विकल्प + व्याख्या</p></div></div>'
+    + '<button class="btn btn-primary subject-toggle" data-qb-toggle="'+inst+'">📚 अध्यायवार सेट देखें ▾</button>'
+    + '<div class="chapter-list" id="ch-'+inst+'" style="display:none">'+chaptersHtml+'</div>'
+    + '</article>';
+}
+function renderQuestionBank(){
+  var STREAM_HI = {"Science":"विज्ञान संकाय","Arts":"कला संकाय","Commerce":"वाणिज्य संकाय"};
+  var streamsHtml = "";
+  Object.keys(QB_STREAMS_12).forEach(function(stream){
+    var icon = stream==="Science" ? "🔬" : (stream==="Arts" ? "🎭" : "💼");
+    streamsHtml += '<div class="stream-block" style="--stream:'+QB_STREAM_COLORS[stream]+'"><div class="stream-head"><h3>'+icon+' '+(STREAM_HI[stream]||stream)+'</h3><span>'+QB_STREAMS_12[stream].length+' विषय</span></div><div class="subject-grid">'
+      + QB_STREAMS_12[stream].map(function(sid){ return qbSubjectCard(sid, QB_STREAM_COLORS[stream]); }).join("") + '</div></div>';
+  });
+  $("streams12").innerHTML = streamsHtml;
+  QB_CLASSES.forEach(function(c){ $(c.grid).innerHTML = c.subjects.map(function(sid){ return qbSubjectCard(sid, c.accent); }).join(""); });
+  var sets = 0;
+  Object.keys(QB_SUBJECTS).forEach(function(k){ sets += QB_SUBJECTS[k].chapters.length; });
+  var el = $("statSets"); if(el) el.textContent = sets + "+";
+  var el2 = $("qbTotalNote"); if(el2) el2.textContent = "कुल " + sets + " अध्यायवार सेट • " + (sets*20).toLocaleString("en-IN") + " प्रश्न • हर जवाब के साथ छोटी व्याख्या";
+}
+document.addEventListener("click", function(e){
+  var tg = e.target.closest("[data-qb-toggle]");
+  if(tg){ var list = $("ch-"+tg.getAttribute("data-qb-toggle")); var open = list.style.display!=="none"; list.style.display = open ? "none":"block"; tg.textContent = open ? "📚 अध्यायवार सेट देखें ▾" : "📚 अध्यायवार सेट छिपाओ ▴"; return; }
+  var vw = e.target.closest("[data-qb-view]");
+  if(vw){ openChapter(vw.getAttribute("data-qb-view"), +vw.getAttribute("data-ci")); return; }
+  var dl = e.target.closest("[data-qb-dl]");
+  if(dl){ downloadChapter(dl.getAttribute("data-qb-dl"), +dl.getAttribute("data-ci")); return; }
+});
+function openChapter(sid, ci){
+  qzStopTimer();
+  var s = QB_SUBJECTS[sid]; var ch = hiCh(s.chapters[ci]); var qs = qbMCQs(sid, ci);
+  quiz = {sid:sid, ci:ci, qs:qs, idx:0, right:0, done:0, answered:false, timer:null, remain:30};
+  $("chapterModalBox").innerHTML =
+    '<div class="modal-cover" style="background:'+s.color+'">'
+    + '<button class="close-x" onclick="closeModal(\'chapterModal\')" aria-label="बंद करो">✕</button>'
+    + '<span class="ft" style="background:rgba(255,255,255,.92);color:#222;align-self:flex-start">🏫 '+hiCls(s.cls)+' • बिहार बोर्ड • '+s.hi+' • प्रश्न अभ्यास</span>'
+    + '<h3>अध्याय '+(ci+1)+': '+ch+'</h3></div>'
+    + '<div class="modal-body"><p style="color:var(--muted);margin:0 0 12px">इस अध्याय के <b style="color:var(--ink)">20 प्रश्न</b> — एक बार में <b style="color:var(--ink)">सिर्फ़ एक प्रश्न</b> दिखेगा। विकल्प चुनते ही सही जवाब और छोटी व्याख्या दिखेगी, फिर <b style="color:var(--ink)">“अगला प्रश्न”</b> बटन से आगे बढ़ो। कठिन प्रश्नों में जवाब के बाद <b style="color:var(--ink)">30 सेकंड</b> का टाइमर चलेगा और समय पूरा होने पर अगला प्रश्न अपने आप आ जाएगा।</p>'
+    + '<div class="mcq-score"><span>📝 '+s.hi+' — अध्याय '+(ci+1)+'</span><span id="qzProg">प्रश्न 1 / 20</span><span id="qzScore">स्कोर: 0 सही • 0 जवाब दिए</span></div>'
+    + '<div class="qz-progress"><div id="qzBar" style="width:0%"></div></div>'
+    + '<div class="qz-stage" id="qzStage"></div>'
+    + '<button class="btn btn-ghost" style="width:100%;padding:13px;margin-top:4px" onclick="qzDownload()">⬇ पूरा सेट डाउनलोड करो (उत्तर + व्याख्या सहित)</button>'
+    + '</div>';
+  $("chapterModal").classList.add("show");
+  qzRender();
+}
+function downloadChapter(sid, ci){
+  var s = QB_SUBJECTS[sid]; var ch = hiCh(s.chapters[ci]); var qs = qbMCQs(sid, ci);
+  var lines = ["==================================================","  हम तुम पढ़े — बिहार बोर्ड "+hiCls(s.cls),"==================================================","","विषय : "+s.hi,"अध्याय "+(ci+1)+": "+ch,"","इस अध्याय के 20 प्रश्न (हर प्रश्न के 4 विकल्प, सही जवाब और छोटी व्याख्या):",""];
+  qs.forEach(function(m,i){
+    lines.push((i+1)+". "+m.q);
+    m.opts.forEach(function(o,oi){ lines.push("    "+["A","B","C","D"][oi]+") "+o); });
+    lines.push("    ✔ सही जवाब: "+["A","B","C","D"][m.ans]+") "+m.opts[m.ans]);
+    lines.push("    💡 व्याख्या: "+m.exp, "");
+  });
+  lines.push("--------------------------------------------------","हम तुम पढ़े — बिहार बोर्ड प्रश्न अभ्यास","ईमेल: anilx576@hotmail.com (सुबह 9 – रात 9)","==================================================");
+  var blob = new Blob([lines.join("\n")], {type:"text/plain;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a"); a.href = url;
+  a.download = (s.cls+"-"+s.name+"-Ch"+(ci+1)+"-20-Questions").replace(/[^a-z0-9]+/gi,"-") + ".txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  toast("⬇ "+s.hi+" — अध्याय "+(ci+1)+" के 20 प्रश्न डाउनलोड हो गए!");
+}
+
+/* ============ INIT ============ */
+renderQuestionBank();
+</script>
+</body>
+</html>
