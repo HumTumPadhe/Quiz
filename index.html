@@ -28,6 +28,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 :root{
   color-scheme:dark;
@@ -433,6 +436,31 @@ footer a:hover{color:#C99CFF}
 .static-index b{color:var(--ink)}
 :focus-visible{outline:2.5px solid var(--gold);outline-offset:2px;border-radius:6px}
 
+/* Firebase login / sync / global leaderboard */
+.fb-status{border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.55;margin-bottom:12px}
+.fb-status.ok{background:var(--green-soft);border:1px solid var(--green);color:#C9F5D6}
+.fb-status.warn{background:var(--gold-soft);border:1px solid var(--gold);color:#FFE9B0}
+.fb-status.info{background:var(--neon-soft);border:1px solid var(--neon);color:#E4D4FF}
+.fb-authbox{background:rgba(12,5,36,.55);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.fb-authbox .fb-who{display:flex;gap:11px;align-items:center;margin-bottom:10px}
+.fb-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--neon2),var(--neon));display:grid;place-items:center;font-size:20px;flex-shrink:0;overflow:hidden}
+.fb-avatar img{width:100%;height:100%;object-fit:cover}
+.fb-who b{display:block;font-size:15px;line-height:1.3}
+.fb-who span{color:var(--muted);font-size:12.5px;font-weight:600;overflow-wrap:anywhere}
+.fb-btns{display:flex;gap:8px;flex-wrap:wrap}
+.fb-btn{border-radius:999px;padding:11px 16px;font-weight:800;font-size:14px;min-height:46px;display:inline-flex;align-items:center;gap:8px;border:0}
+.fb-btn-google{background:#fff;color:#1F1F1F}
+.fb-btn-anon{background:rgba(168,85,247,.12);border:1.5px solid var(--neon);color:#EFE9FF}
+.fb-btn-out{background:var(--red-soft);border:1.5px solid var(--red);color:#FFD3CE}
+.fb-btn:active{transform:scale(.97)}
+.fb-syncnote{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:9px;line-height:1.5}
+.lb-source{display:flex;gap:8px;align-items:flex-start;border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.55;margin-bottom:12px}
+.lb-source.info{background:var(--neon-soft);border:1px solid var(--neon);color:#E4D4FF}
+.lb-source.ok{background:var(--green-soft);border:1px solid var(--green);color:#C9F5D6}
+.lb-source.warn{background:var(--gold-soft);border:1px solid var(--gold);color:#FFE9B0}
+.lb-you{background:rgba(255,197,49,.10)!important}
+.lb-you td{border-top-color:var(--gold)!important}
+
 </style>
 </head>
 <body>
@@ -452,7 +480,7 @@ footer a:hover{color:#C99CFF}
       <a href="#profile">👤 प्रोफ़ाइल</a>
     </nav>
     <div class="header-actions">
-      <a class="login-btn" href="#profile">👤 मेरी प्रोफ़ाइल</a>
+      <a class="login-btn" href="#profile" id="hdrLoginBtn">👤 मेरी प्रोफ़ाइल</a>
     </div>
   </div>
 </header>
@@ -486,7 +514,7 @@ footer a:hover{color:#C99CFF}
     </div>
     <div class="hero-strip">
       <div><span class="hs-ic">⚡</span><span><b>अध्यायवार सेट</b><span>हर अध्याय के 20 प्रश्न</span></span></div>
-      <div><span class="hs-ic">🏆</span><span><b>मेरा लीडरबोर्ड</b><span>इसी डिवाइस के अपने स्कोर</span></span></div>
+      <div><span class="hs-ic">🏆</span><span><b>ग्लोबल लीडरबोर्ड</b><span>सभी users के असली स्कोर</span></span></div>
       <div><span class="hs-ic">🎁</span><span><b>दैनिक क्विज़</b><span>रोज़ नया चैलेंज</span></span></div>
       <div><span class="hs-ic">📈</span><span><b>प्रगति देखो</b><span>स्कोर और विश्लेषण</span></span></div>
     </div>
@@ -522,8 +550,24 @@ footer a:hover{color:#C99CFF}
     <div class="dash-cols">
       <div class="panel" id="profile">
         <h3>👤 मेरी प्रोफ़ाइल</h3>
-        <p>अपना नाम और कक्षा सहेजो — तुम्हारी प्रगति, कुल क्विज़ और स्कोर इसी ब्राउज़र में जुड़ते रहेंगे।</p>
-        <p style="background:var(--gold-soft);border:1px solid var(--gold);border-radius:11px;padding:10px 12px;color:#FFE9B0!important">⚠️ <b>ध्यान दो:</b> यह साइट बिना खाते (account) के चलती है — कोई असली लॉगिन नहीं है। नाम, प्रगति और स्कोर <b>सिर्फ़ इसी डिवाइस के इस ब्राउज़र में</b> सहेजे जाते हैं। ब्राउज़र का डेटा/कैश साफ़ करने या फ़ोन बदलने पर ये मिट जाएँगे। इसलिए नीचे से <b>बैकअप फ़ाइल</b> डाउनलोड करके रख लो — नए फ़ोन/ब्राउज़र में वही फ़ाइल डालकर प्रगति वापस मिल जाएगी।</p>
+        <p>Firebase से login करो — तुम्हारी प्रगति (स्कोर, प्रयास, बुकमार्क और गलत प्रश्न) तुम्हारे खाते में sync हो जाएगी और किसी भी डिवाइस पर login करते ही वापस मिल जाएगी। Login न करो तो भी प्रगति इसी ब्राउज़र में सहेजी रहती है और बैकअप वाला पुराना तरीका चलता रहता है।</p>
+        <div class="fb-status info" id="fbAuthStatus">🔄 Firebase से जुड़ने की कोशिश हो रही है…</div>
+        <div class="fb-authbox">
+          <div class="fb-who">
+            <span class="fb-avatar" id="fbAvatar">👤</span>
+            <span><b id="fbUserName">Login नहीं हुआ है</b><span id="fbUserMeta">Login करने पर प्रगति सभी डिवाइस पर sync होगी</span></span>
+          </div>
+          <div class="fb-btns" id="fbLoginBtns">
+            <button class="fb-btn fb-btn-google" onclick="fbLoginGoogle()"><span aria-hidden="true">G</span> Google से Login करो</button>
+            <button class="fb-btn fb-btn-anon" onclick="fbLoginAnon()">🕶 बिना नाम Login (Guest)</button>
+          </div>
+          <div class="fb-btns" id="fbLogoutBtns" style="display:none">
+            <button class="fb-btn fb-btn-anon" onclick="fbSyncNow(true)">☁️ अभी Sync करो</button>
+            <button class="fb-btn fb-btn-out" onclick="fbLogout()">🚪 Logout</button>
+          </div>
+          <p class="fb-syncnote" id="fbSyncNote">Guest (anonymous) login में नाम नहीं देना पड़ता, लेकिन वही डिवाइस/ब्राउज़र याद रहता है — सभी डिवाइस पर एक जैसी प्रगति के लिए Google login बेहतर है।</p>
+        </div>
+        <p style="background:var(--gold-soft);border:1px solid var(--gold);border-radius:11px;padding:10px 12px;color:#FFE9B0!important">💡 <b>बिना login के:</b> नाम, प्रगति और स्कोर <b>सिर्फ़ इसी डिवाइस के इस ब्राउज़र में</b> सहेजे जाते हैं — कैश साफ़ होने या फ़ोन बदलने पर मिट सकते हैं। इसलिए या तो ऊपर से <b>Firebase login</b> कर लो, या नीचे से <b>बैकअप फ़ाइल</b> डाउनलोड करके रख लो — नए फ़ोन/ब्राउज़र में वही फ़ाइल डालकर प्रगति वापस मिल जाएगी।</p>
         <div class="pf-form">
           <label>तुम्हारा नाम<input type="text" id="pfName" placeholder="जैसे — राहुल कुमार" maxlength="40"></label>
           <label>तुम्हारी कक्षा<select id="pfCls"><option value="">— कक्षा चुनो —</option><option>कक्षा 9</option><option>कक्षा 10</option><option>कक्षा 12</option></select></label>
@@ -609,12 +653,13 @@ footer a:hover{color:#C99CFF}
 
   <!-- LEADERBOARD -->
   <section class="dash" id="leaderboard">
-    <h2>🏆 मेरा लीडरबोर्ड — सिर्फ़ इस डिवाइस पर</h2>
-    <p class="dash-sub">साफ़ बात: यह लीडरबोर्ड <b style="color:var(--ink)">सिर्फ़ इसी डिवाइस के इसी ब्राउज़र में सहेजे गए स्कोर</b> दिखाता है — यानी तुम्हारे अपने स्कोरों की सूची, जिनसे तुम खुद से मुक़ाबला कर सकते हो। दूसरे विद्यार्थियों के स्कोर यहाँ नहीं दिखते, क्योंकि सबका साझा (ग्लोबल) लीडरबोर्ड बनाने के लिए सर्वर/बैकएंड (जैसे Firebase) चाहिए, जो इस साइट में अभी नहीं है। कोई भी सेट या दैनिक चैलेंज पूरा करके परिणाम-पेज से अपना स्कोर यहाँ दर्ज करो।</p>
+    <h2>🏆 सभी Users का Leaderboard</h2>
+    <p class="dash-sub">यह <b style="color:var(--ink)">सभी विद्यार्थियों का असली ग्लोबल लीडरबोर्ड</b> है — हर user का सहेजा हुआ स्कोर Firebase में जमा होता है और यहीं सबको दिखता है। कोई भी सेट या दैनिक चैलेंज पूरा करके परिणाम-पेज से अपना स्कोर दर्ज करो — वह तुरंत इस सूची में आ जाएगा। सबसे अच्छे स्कोर के लिए अपना नाम प्रोफ़ाइल में सही रखो।</p>
+    <div class="lb-source info" id="fbBoardStatus" style="background:var(--neon-soft);border:1px solid var(--neon);color:#E4D4FF">🔄 Firebase से जुड़ने की कोशिश हो रही है — ग्लोबल स्कोर लोड हो रहे हैं…</div>
     <div class="lb-filters">
-      <button class="lb-fbtn active" onclick="setBoardFilter('all',this)">सभी समय</button>
-      <button class="lb-fbtn" onclick="setBoardFilter('week',this)">इस सप्ताह</button>
-      <button class="lb-fbtn" onclick="setBoardFilter('today',this)">आज</button>
+      <button class="lb-fbtn active" onclick="setBoardFilter('all',this)">सभी समय (All Time)</button>
+      <button class="lb-fbtn" onclick="setBoardFilter('week',this)">इस सप्ताह (This Week)</button>
+      <button class="lb-fbtn" onclick="setBoardFilter('today',this)">आज (Today)</button>
     </div>
     <div id="boardList"></div>
   </section>
@@ -649,8 +694,8 @@ footer a:hover{color:#C99CFF}
     <details><summary>मेरा स्कोर कहाँ दिखेगा?</summary><p>सेट खुलते ही ऊपर स्कोर दिखता है — कितने जवाब दिए, कितने सही हुए। सारे 20 जवाब देने पर अंत में अंतिम स्कोर भी दिख जाता है।</p></details>
     <details><summary>स्तरों में टाइमर कैसे काम करता है?</summary><p>आसान शब्दों में — <b>आसान:</b> कोई टाइमर नहीं, आराम से सोचकर जवाब दो। <b>मध्यम:</b> सिर्फ़ हर 5वें प्रश्न पर (प्रश्न नंबर 5, 10, 15 और 20) 30 सेकंड का टाइमर लगता है; बाकी प्रश्नों में कोई टाइमर नहीं। <b>कठिन:</b> हर प्रश्न पर 30 सेकंड का टाइमर लगता है। टाइमर वाले प्रश्न में समय खत्म हो जाए तो सही जवाब और व्याख्या दिखती है और अगला प्रश्न अपने आप आ जाता है।</p></details>
     <details><summary>प्रश्न किस पाठ्यक्रम और किन किताबों से हैं?</summary><p>अध्यायों के नाम और क्रम बिहार बोर्ड (BSEB) के वर्तमान पाठ्यक्रम की NCERT/BSTBPC पाठ्यपुस्तकों से लिए गए हैं — पूरी जानकारी नीचे “स्रोत और पाठ्यक्रम” भाग में दी गई है। ध्यान रहे: ये अभ्यास-प्रश्न हैं, बोर्ड परीक्षा के आधिकारिक प्रश्न-पत्र नहीं।</p></details>
-    <details><summary>लीडरबोर्ड में दूसरे विद्यार्थी क्यों नहीं दिखते?</summary><p>क्योंकि यह लीडरबोर्ड सिर्फ़ तुम्हारे इसी डिवाइस/ब्राउज़र में सहेजे स्कोर दिखाता है। सभी विद्यार्थियों का साझा लीडरबोर्ड बनाने के लिए सर्वर (बैकएंड) चाहिए, जो इस साइट में अभी नहीं है — इसलिए हम झूठा वादा नहीं करते।</p></details>
-    <details><summary>फ़ोन बदलने या कैश साफ़ होने पर मेरी प्रगति का क्या होगा?</summary><p>प्रगति सिर्फ़ इसी ब्राउज़र में सहेजी जाती है, इसलिए कैश/डेटा साफ़ होने या फ़ोन बदलने पर वह मिट सकती है। बचाव के लिए प्रोफ़ाइल भाग से “प्रगति का बैकअप डाउनलोड करो” दबाकर फ़ाइल रख लो — नए फ़ोन/ब्राउज़र में वही फ़ाइल डालने से प्रगति वापस आ जाएगी।</p></details>
+    <details><summary>लीडरबोर्ड में मेरा स्कोर कैसे आता है?</summary><p>कोई भी सेट या दैनिक चैलेंज पूरा करके परिणाम-पेज पर “स्कोर सहेजो” दबाओ — तुम्हारा स्कोर Firebase में जमा होकर “सभी Users का Leaderboard” में सबको दिखने लगता है। वहाँ नाम, स्कोर, सटीकता (%) और स्तर दिखता है, और ऊपर के बटन से All Time / This Week / Today के हिसाब से सूची बदल सकती है। अगर कभी Firebase से connect न हो पाए तो साइट साफ़ बताकर सिर्फ़ इस डिवाइस के स्कोर (local fallback) दिखाती है।</p></details>
+    <details><summary>फ़ोन बदलने या कैश साफ़ होने पर मेरी प्रगति का क्या होगा?</summary><p>अगर तुमने प्रोफ़ाइल भाग से Firebase login (Google या Guest) किया हुआ है, तो तुम्हारी प्रगति — स्कोर, प्रयास, बुकमार्क और गलत प्रश्न — तुम्हारे खाते में sync रहती है; नए फ़ोन पर उसी खाते से login करते ही सब वापस आ जाएगा। बिना login के प्रगति सिर्फ़ इसी ब्राउज़र में रहती है और कैश/डेटा साफ़ होने पर मिट सकती है — उस स्थिति में प्रोफ़ाइल भाग से “प्रगति का बैकअप डाउनलोड करो” वाली फ़ाइल ही बचाव है।</p></details>
     <details><summary>किसी प्रश्न में गलती मिले तो क्या करूँ?</summary><p>क्विज़ में हर प्रश्न के नीचे “⚠ इस प्रश्न में गलती बताओ” बटन है — उसे दबाते ही ईमेल तैयार हो जाएगा, बस भेज देना। नीचे फ़ीडबैक फ़ॉर्म से भी बता सकते हो।</p></details>
   </section>
 
@@ -670,9 +715,10 @@ footer a:hover{color:#C99CFF}
     <div class="info-card" id="privacy">
       <h3>🔒 गोपनीयता नीति (Privacy Policy)</h3>
       <ul>
-        <li>यह साइट <b>कोई खाता (account) नहीं बनाती</b> और कोई सर्वर पर तुम्हारी जानकारी नहीं भेजती — साइट पूरी तरह तुम्हारे ब्राउज़र में चलती है।</li>
-        <li>तुम्हारा नाम, कक्षा, स्कोर, प्रगति, बुकमार्क और गलत प्रश्न <b>सिर्फ़ तुम्हारे अपने डिवाइस के ब्राउज़र</b> में सहेजे जाते हैं (local storage)। ये हमें या किसी और को नहीं मिलते।</li>
-        <li>ब्राउज़र का डेटा साफ़ करने से यह जानकारी मिट जाती है; चाहो तो प्रोफ़ाइल भाग से बैकअप फ़ाइल डाउनलोड करके अपने पास रख सकते हो।</li>
+        <li><b>बिना login के</b> साइट पूरी तरह तुम्हारे ब्राउज़र में चलती है — नाम, कक्षा, स्कोर, प्रगति, बुकमार्क और गलत प्रश्न <b>सिर्फ़ तुम्हारे अपने डिवाइस के ब्राउज़र</b> में सहेजे जाते हैं (local storage)।</li>
+        <li><b>Firebase login करने पर</b> (Google या Guest/anonymous) तुम्हारा नाम, कक्षा, स्कोर, प्रयास-संख्या, बुकमार्क और गलत प्रश्न Google के Firebase (Firestore) में तुम्हारे खाते से जुड़कर सहेजे जाते हैं, ताकि वे दूसरे डिवाइस पर भी दिखें। Google login में Google खाते का नाम और ईमेल Firebase Auth में रहता है; साइट पर ईमेल किसी और user को नहीं दिखाया जाता।</li>
+        <li>लीडरबोर्ड में सिर्फ़ <b>नाम, स्कोर, सटीकता और स्तर</b> सभी users को दिखता है — ईमेल या कोई निजी जानकारी लीडरबोर्ड में नहीं आती।</li>
+        <li>Logout करने पर इस डिवाइस पर sync रुक जाता है; ब्राउज़र में सहेजी स्थानीय प्रगति वैसे ही रहती है। ब्राउज़र का डेटा साफ़ करने से स्थानीय जानकारी मिट जाती है — login किया हो तो खाते से वापस आ जाएगी, वरना बैकअप फ़ाइल काम आएगी।</li>
         <li>ईमेल या फ़ीडबैक भेजने पर तुम्हारा संदेश सिर्फ़ तुम्हारे ईमेल खाते से हमारे ईमेल (anilx576@hotmail.com) पर आता है — उसका उपयोग सिर्फ़ जवाब देने और ग़लती सुधारने के लिए होगा।</li>
       </ul>
     </div>
@@ -1057,7 +1103,7 @@ function qzFinal(){
     + '<p class="result-msg">'+msg+'</p>'
     + '<div class="result-stats"><div class="rstat"><span class="rstat-ic ok">✔</span><span>सही जवाब</span><b>'+quiz.right+' / '+total+'</b></div><div class="rstat"><span class="rstat-ic star">⭐</span><span>तुम्हारा स्कोर</span><b>'+pct+'%</b></div><div class="rstat"><span class="rstat-ic time">⏱</span><span>लगा समय</span><b>'+quiz.timeStr+'</b></div></div>'
     + '<div class="weak-box">🎯 <b>परिणाम विश्लेषण:</b> '+qzWeakHint(pct)+'</div>'
-    + '<div class="lb-save"><input type="text" id="lbName" placeholder="लीडरबोर्ड के लिए अपना नाम" maxlength="40" value="'+(prof && prof.name ? escapeHtml(prof.name) : "")+'"><button class="btn btn-saffron" id="lbSaveBtn" style="padding:11px 16px" onclick="qzSaveScore()">🏆 स्कोर सहेजो</button></div>'
+    + '<div class="lb-save"><input type="text" id="lbName" placeholder="लीडरबोर्ड के लिए अपना नाम" maxlength="40" value="'+(prof && prof.name ? escapeHtml(prof.name) : "")+'"><button class="btn btn-saffron" id="lbSaveBtn" style="padding:11px 16px" onclick="qzSaveScore()">🏆 स्कोर सहेजो</button></div><p style="color:var(--muted);font-size:13px;margin:8px 0 0">स्कोर सहेजते ही वह Firebase के <b style="color:var(--ink)">सभी Users के Leaderboard</b> में सभी को दिखेगा।</p>'
     + (wrongCount > 0 ? '<button class="btn btn-saffron" style="width:100%;padding:14px;margin-top:12px" onclick="qzRetryWrong()">❌ सिर्फ़ गलत हुए '+wrongCount+' प्रश्न फिर से करो</button>' : '')
     + '<div class="result-actions"><button class="btn btn-primary" onclick="qzRetry()">🔄 फिर से खेलो</button><button class="btn btn-ghost" onclick="qzViewAnswers()">👁 जवाब देखो</button><button class="btn btn-gold" onclick="qzShareResult()">📤 परिणाम साझा करो</button></div>'
     + '<button class="btn btn-ghost" style="width:100%;padding:13px;margin-top:10px" onclick="qzDownload()">⬇ पूरा सेट डाउनलोड करो (उत्तर + व्याख्या सहित)</button></div>'
@@ -1267,6 +1313,178 @@ function dailyQuestions(){
 /* Browser-local storage (profile / progress / leaderboard) */
 function lsGet(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
 function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+/* ============ FIREBASE — Auth + Firestore (global leaderboard & sync) ============ */
+var firebaseConfig = {
+  apiKey: "AIzaSyAxWXpA3u1XlnVgk525Zd0y7q8TYlbDU0U",
+  authDomain: "test-e52b3.firebaseapp.com",
+  projectId: "test-e52b3",
+  storageBucket: "test-e52b3.firebasestorage.app",
+  messagingSenderId: "292243195412",
+  appId: "1:292243195412:web:f7ff2b59d034ea29f0c901",
+  measurementId: "G-DVE502YPQ0"
+};
+var fbAuth = null, fbDb = null, fbUser = null, fbReady = false, fbFailed = false;
+var fbBoardCache = null, fbBoardUnsub = null, fbSyncTimer = null;
+function fbSetStatus(elId, cls, html){
+  var el = document.getElementById(elId); if(!el) return;
+  el.removeAttribute("style");
+  el.className = (elId === "fbBoardStatus" ? "lb-source " : "fb-status ") + cls;
+  el.innerHTML = html;
+}
+function fbInit(){
+  try{
+    if(typeof firebase === "undefined" || !firebase.initializeApp) throw new Error("sdk-missing");
+    if(!firebase.apps || !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    fbAuth = firebase.auth();
+    fbDb = firebase.firestore();
+    fbAuth.onAuthStateChanged(function(user){
+      fbUser = user || null;
+      fbReady = true; fbFailed = false;
+      fbUpdateAuthUI();
+      if(fbUser){ fbLoadCloudProgress(); fbScheduleSync(); }
+      fbWatchBoard();
+    }, function(err){
+      fbFailed = true; fbUpdateAuthUI(); renderBoard();
+    });
+    /* Pehla board load — login ho ya na ho, global scores sabko dikhte hain */
+    setTimeout(function(){ if(!fbBoardCache) fbWatchBoard(); }, 1200);
+    setTimeout(function(){
+      if(!fbReady && !fbBoardCache){
+        fbFailed = true;
+        fbSetStatus("fbAuthStatus", "warn", "⚠️ <b>Firebase se connect nahi ho raha</b> — login aur sync abhi nahi chalega. Profile, progress aur leaderboard ka <b>local (is device wala) tareeka</b> waise hi chalta rahega.");
+        renderBoard();
+      }
+    }, 9000);
+  }catch(e){
+    fbFailed = true;
+    fbSetStatus("fbAuthStatus", "warn", "⚠️ <b>Firebase se connect nahi ho raha</b> — login aur sync abhi nahi chalega. Profile, progress aur leaderboard ka <b>local (is device wala) tareeka</b> waise hi chalta rahega.");
+    renderBoard();
+  }
+}
+function fbUpdateAuthUI(){
+  var nameEl = document.getElementById("fbUserName"), metaEl = document.getElementById("fbUserMeta");
+  var av = document.getElementById("fbAvatar"), hdr = document.getElementById("hdrLoginBtn");
+  var loginBtns = document.getElementById("fbLoginBtns"), outBtns = document.getElementById("fbLogoutBtns");
+  var note = document.getElementById("fbSyncNote");
+  if(fbUser){
+    var prof = lsGet("htp_profile", null);
+    var disp = fbUser.displayName || (prof && prof.name) || (fbUser.isAnonymous ? "Guest User" : "मेरा खाता");
+    if(nameEl) nameEl.textContent = disp;
+    if(metaEl) metaEl.textContent = fbUser.isAnonymous ? "Guest (anonymous) login — इसी ब्राउज़र से जुड़ा खाता" : (fbUser.email || "Google खाते से login");
+    if(av) av.innerHTML = fbUser.photoURL ? '<img src="'+escapeHtml(fbUser.photoURL)+'" alt="">' : (fbUser.isAnonymous ? "🕶" : "👤");
+    if(loginBtns) loginBtns.style.display = "none";
+    if(outBtns) outBtns.style.display = "flex";
+    if(hdr) hdr.textContent = "👤 " + (disp.length > 14 ? disp.slice(0, 14) + "…" : disp);
+    fbSetStatus("fbAuthStatus", "ok", "🟢 <b>Firebase se connected — login ho gaya hai.</b> Tumhari progress (score, attempts, bookmarks, galat questions) ab is khate mein sync hoti rahegi — dusre device par isi khate se login karte hi sab dikhega.");
+    if(note) note.textContent = "Sync apne aap hota hai — har quiz, bookmark aur profile badlav ke baad. Chaaho to “Abhi Sync karo” dabakar turant bhi bhej sakte ho.";
+  } else {
+    if(nameEl) nameEl.textContent = "Login नहीं हुआ है";
+    if(metaEl) metaEl.textContent = "Login करने पर प्रगति सभी डिवाइस पर sync होगी";
+    if(av) av.innerHTML = "👤";
+    if(loginBtns) loginBtns.style.display = "flex";
+    if(outBtns) outBtns.style.display = "none";
+    if(hdr) hdr.textContent = "👤 मेरी प्रोफ़ाइल";
+    if(!fbFailed) fbSetStatus("fbAuthStatus", "info", "☁️ <b>Firebase taiyaar hai.</b> Google ya Guest login karo — progress sync hogi aur tumhara score global leaderboard mein dikhega. Bina login ke bhi sab kuchh is device par chalta rahega.");
+    if(note) note.textContent = "Guest (anonymous) login में नाम नहीं देना पड़ता, लेकिन वही डिवाइस/ब्राउज़र याद रहता है — सभी डिवाइस पर एक जैसी प्रगति के लिए Google login बेहतर है।";
+  }
+}
+function fbLoginGoogle(){
+  if(!fbAuth){ toast("⚠ Firebase se connect nahi ho raha — thodi der baad phir koshish karo"); return; }
+  var provider = new firebase.auth.GoogleAuthProvider();
+  toast("🔄 Google login khul raha hai…");
+  fbAuth.signInWithPopup(provider).catch(function(err){
+    if(err && (err.code === "auth/popup-blocked" || err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request")){
+      fbAuth.signInWithRedirect(provider).catch(function(e2){ toast("⚠ Login nahi ho paya — Firebase se connect nahi ho raha"); });
+    } else {
+      toast("⚠ Login nahi ho paya" + (err && err.code ? " (" + err.code + ")" : "") + " — phir koshish karo");
+    }
+  });
+}
+function fbLoginAnon(){
+  if(!fbAuth){ toast("⚠ Firebase se connect nahi ho raha — thodi der baad phir koshish karo"); return; }
+  toast("🔄 Guest login ho raha hai…");
+  fbAuth.signInAnonymously().then(function(){ toast("✔ Guest login ho gaya — progress sync hone lagegi"); }).catch(function(){ toast("⚠ Guest login nahi ho paya — Firebase se connect nahi ho raha"); });
+}
+function fbLogout(){
+  if(!fbAuth) return;
+  fbAuth.signOut().then(function(){ toast("🚪 Logout ho gaya — is device ki local progress waise hi rahegi"); renderBoard(); }).catch(function(){ toast("⚠ Logout nahi ho paya"); });
+}
+/* --- Global leaderboard: Firestore "scores" collection, live snapshot --- */
+function fbWatchBoard(){
+  if(!fbDb || fbBoardUnsub) return;
+  try{
+    fbBoardUnsub = fbDb.collection("scores").orderBy("tsMs", "desc").limit(200).onSnapshot(function(snap){
+      var rows = [];
+      snap.forEach(function(doc){ var d = doc.data() || {}; rows.push({name:d.name || "विद्यार्थी", right:d.right || 0, total:d.total || 0, pct:d.pct || 0, label:d.label || "", level:d.level || "", ts:d.tsMs || 0, date:d.date || "", uid:d.uid || ""}); });
+      fbBoardCache = rows; fbFailed = false;
+      renderBoard();
+    }, function(err){
+      fbFailed = true; fbBoardUnsub = null;
+      renderBoard();
+    });
+  }catch(e){ fbFailed = true; renderBoard(); }
+}
+function fbSaveScoreToCloud(entry){
+  if(!fbDb) return;
+  var payload = {name:entry.name, right:entry.right, total:entry.total, pct:entry.pct, label:entry.label, level:entry.level || "", tsMs:entry.ts, date:entry.date, uid:(fbUser ? fbUser.uid : "guest-local")};
+  fbDb.collection("scores").add(payload).then(function(){ if(!fbBoardUnsub) fbWatchBoard(); }).catch(function(){ /* local board fallback pehle se saved hai */ });
+}
+/* --- Progress sync: Firestore "users/{uid}" --- */
+function fbCollectProgress(){
+  return {
+    profile: lsGet("htp_profile", null),
+    stats: loadStats(),
+    substats: lsGet("htp_substats", {}),
+    bookmarks: loadBookmarks(),
+    wrong: lsGet("htp_wrong", []),
+    board: lsGet("htp_board", []),
+    updatedAt: Date.now()
+  };
+}
+function fbApplyCloudProgress(d){
+  if(!d || typeof d !== "object") return;
+  if(d.profile) lsSet("htp_profile", d.profile);
+  if(d.stats) lsSet("htp_stats", d.stats);
+  if(d.substats) lsSet("htp_substats", d.substats);
+  if(d.bookmarks) lsSet("htp_bookmarks", d.bookmarks);
+  if(d.wrong) lsSet("htp_wrong", d.wrong);
+  if(d.board) lsSet("htp_board", d.board);
+  initProfileForm(); renderDashboard(); renderBoard(); renderAnalysis();
+}
+function fbLoadCloudProgress(){
+  if(!fbDb || !fbUser) return;
+  fbDb.collection("users").doc(fbUser.uid).get().then(function(doc){
+    if(doc.exists){
+      var d = doc.data() || {};
+      var localMeta = lsGet("htp_syncmeta", {updatedAt:0});
+      if((d.updatedAt || 0) > (localMeta.updatedAt || 0)){
+        fbApplyCloudProgress(d);
+        lsSet("htp_syncmeta", {updatedAt:d.updatedAt || Date.now()});
+        toast("☁️ Tumhari sync ki hui progress is device par aa gayi");
+      }
+    }
+    fbSyncNow(false);
+  }).catch(function(){ /* offline/local tareeka chalta rahega */ });
+}
+function fbSyncNow(manual){
+  if(!fbDb || !fbUser){ if(manual) toast("⚠ Pehle login karo — bina login ke sync nahi hoga"); return; }
+  var data = fbCollectProgress();
+  if(fbUser.displayName && (!data.profile || !data.profile.name)) data.profile = {name:fbUser.displayName, cls:(data.profile ? data.profile.cls : "")};
+  data.email = fbUser.email || "";
+  data.displayName = fbUser.displayName || (data.profile ? data.profile.name : "") || "";
+  lsSet("htp_syncmeta", {updatedAt:data.updatedAt});
+  fbDb.collection("users").doc(fbUser.uid).set(data, {merge:true}).then(function(){
+    if(manual) toast("☁️ Progress Firebase mein sync ho gayi");
+    var note = document.getElementById("fbSyncNote");
+    if(note) note.textContent = "✔ Aakhri sync: " + new Date().toLocaleTimeString("hi-IN", {hour:"numeric", minute:"2-digit"}) + " — progress Firebase mein surakshit hai.";
+  }).catch(function(){ if(manual) toast("⚠ Sync nahi ho paya — Firebase se connect nahi ho raha"); });
+}
+function fbScheduleSync(){
+  if(!fbUser || !fbDb) return;
+  clearTimeout(fbSyncTimer);
+  fbSyncTimer = setTimeout(function(){ fbSyncNow(false); }, 1500);
+}
 function todayKey(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
 function loadStats(){
   var s = lsGet("htp_stats", null);
@@ -1289,6 +1507,7 @@ function recordResult(){
   lsSet("htp_stats", s);
   recordSubjectStats();
   recordWrongBank();
+  fbScheduleSync();
 }
 function recordSubjectStats(){
   if(!quiz || !quiz.review.length) return;
@@ -1349,9 +1568,18 @@ function boardLevelBadge(e){
 }
 function renderBoard(){
   var el = document.getElementById("boardList"); if(!el) return;
-  var board = lsGet("htp_board", []);
+  var global = (fbBoardCache && fbBoardCache.length) ? fbBoardCache : null;
+  var board = global || lsGet("htp_board", []);
+  /* Source status saaf dikhao — global hai ya local fallback */
+  if(global){
+    fbSetStatus("fbBoardStatus", "ok", "🟢 <b>Firebase se connected</b> — neeche <b>sabhi users</b> ke asli score live dikh rahe hain.");
+  } else if(fbBoardCache && !fbBoardCache.length && !fbFailed){
+    fbSetStatus("fbBoardStatus", "ok", "🟢 <b>Firebase se connected</b> — abhi global leaderboard mein koi score nahi hai; pehla score tum darj karo!");
+  } else if(fbFailed){
+    fbSetStatus("fbBoardStatus", "warn", "⚠️ <b>Firebase se connect nahi ho raha</b> — isliye abhi <b>sirf is device ke score (local fallback)</b> dikh rahe hain. Internet/Firebase theek hote hi sabhi users ka global leaderboard apne aap aa jayega.");
+  }
   if(!board.length){
-    el.innerHTML = '<div class="empty"><div class="big">🏆</div>अभी कोई स्कोर दर्ज नहीं है — पहला सेट पूरा करो और परिणाम-पेज से अपना नाम यहाँ दर्ज करो।</div>';
+    el.innerHTML = '<div class="empty"><div class="big">🏆</div>'+(global || (fbBoardCache && !fbFailed) ? 'अभी global leaderboard में कोई स्कोर दर्ज नहीं है — पहला सेट पूरा करो और परिणाम-पेज से अपना नाम यहाँ दर्ज करो, वह सभी users को दिखेगा।' : 'अभी इस डिवाइस पर कोई स्कोर दर्ज नहीं है — पहला सेट पूरा करो और परिणाम-पेज से अपना नाम यहाँ दर्ज करो।')+'</div>';
     return;
   }
   var now = Date.now();
@@ -1366,12 +1594,14 @@ function renderBoard(){
     el.innerHTML = '<div class="empty"><div class="big">🏆</div>इस अवधि में कोई स्कोर दर्ज नहीं है — सेट पूरा करके परिणाम-पेज से अपना स्कोर यहाँ दर्ज करो।</div>';
     return;
   }
-  filtered = filtered.slice().sort(function(a, b){ return (b.pct - a.pct) || (b.right - a.right); }).slice(0, 10);
+  filtered = filtered.slice().sort(function(a, b){ return (b.pct - a.pct) || (b.right - a.right); }).slice(0, 20);
   var medals = ["🥇", "🥈", "🥉"];
   var rows = filtered.map(function(e, i){
-    return '<tr><td class="lb-rank">'+(medals[i] || (i+1))+'</td><td class="lb-player"><b>'+escapeHtml(e.name)+'</b><span>'+escapeHtml(e.label)+' • '+escapeHtml(e.date)+'</span></td><td class="lb-score">'+e.right+' / '+e.total+'</td><td class="lb-acc">'+e.pct+'%</td><td class="lb-lvlcell">'+boardLevelBadge(e)+'</td></tr>';
+    var mine = fbUser && e.uid && e.uid === fbUser.uid;
+    return '<tr'+(mine ? ' class="lb-you"' : '')+'><td class="lb-rank">'+(medals[i] || (i+1))+'</td><td class="lb-player"><b>'+escapeHtml(e.name)+(mine ? ' (तुम)' : '')+'</b><span>'+escapeHtml(e.label)+' • '+escapeHtml(e.date)+'</span></td><td class="lb-score">'+e.right+' / '+e.total+'</td><td class="lb-acc">'+e.pct+'%</td><td class="lb-lvlcell">'+boardLevelBadge(e)+'</td></tr>';
   }).join("");
-  el.innerHTML = '<div class="lb-tablewrap"><table class="lb-table"><thead><tr><th>रैंक</th><th>खिलाड़ी</th><th>स्कोर</th><th>सटीकता</th><th>स्तर</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  el.innerHTML = '<div class="lb-tablewrap"><table class="lb-table"><thead><tr><th>रैंक</th><th>खिलाड़ी</th><th>स्कोर</th><th>सटीकता</th><th>स्तर</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    + (global ? '' : '<p style="color:var(--muted);font-size:13px;margin:10px 2px 0">नोट: यह सूची सिर्फ़ इस डिवाइस की है (local fallback) — Firebase जुड़ते ही सभी users की सूची दिखेगी।</p>');
 }
 function saveProfile(){
   var n = document.getElementById("pfName");
@@ -1380,6 +1610,7 @@ function saveProfile(){
   if(!name){ toast("पहले अपना नाम लिखो"); if(n) n.focus(); return; }
   lsSet("htp_profile", {name:name, cls:(c ? c.value : "")});
   toast("✔ प्रोफ़ाइल सहेज गई — " + name);
+  fbScheduleSync();
   renderDashboard();
 }
 function initProfileForm(){
@@ -1409,14 +1640,17 @@ function qzSaveScore(){
   var board = lsGet("htp_board", []);
   var total = quiz.qs.length;
   var pct = Math.round(quiz.right/total*100);
-  board.push({name:name, right:quiz.right, total:total, pct:pct, label:quiz.label, level:quiz.level, ts:Date.now(), date:new Date().toLocaleDateString("hi-IN", {day:"numeric", month:"short", year:"numeric"})});
+  var entry = {name:name, right:quiz.right, total:total, pct:pct, label:quiz.label, level:quiz.level, ts:Date.now(), date:new Date().toLocaleDateString("hi-IN", {day:"numeric", month:"short", year:"numeric"})};
+  board.push(entry);
   lsSet("htp_board", board);
+  fbSaveScoreToCloud(entry);
+  fbScheduleSync();
   var prof = lsGet("htp_profile", null);
   if(!prof || !prof.name) lsSet("htp_profile", {name:name, cls:(prof ? prof.cls : "")});
   quiz.saved = true;
   var btn = document.getElementById("lbSaveBtn");
   if(btn){ btn.disabled = true; btn.textContent = "✔ लीडरबोर्ड में सहेजा गया"; }
-  toast("🏆 स्कोर लीडरबोर्ड में सहेजा गया!");
+  toast(fbDb && !fbFailed ? "🏆 स्कोर global leaderboard (सभी users) में सहेजा गया!" : "🏆 स्कोर इस डिवाइस के लीडरबोर्ड में सहेजा गया (Firebase offline है)");
   renderBoard(); renderDashboard();
 }
 
@@ -1432,17 +1666,18 @@ function qzToggleBookmark(){
   if(i >= 0){ list.splice(i, 1); toast("🔖 बुकमार्क हटाया गया"); }
   else { list.push({q:m.q, opts:m.opts, ans:m.ans, exp:m.exp, ctx:quiz.label, ts:Date.now()}); toast("🔖 प्रश्न बुकमार्क हो गया — डैशबोर्ड में मिलेगा"); }
   lsSet("htp_bookmarks", list);
+  fbScheduleSync();
   var btn = document.getElementById("qzBmBtn");
   if(btn){ var on = i < 0; btn.classList.toggle("on", on); btn.textContent = on ? "🔖 बुकमार्क किया गया — हटाने के लिए दबाओ" : "🔖 इस प्रश्न को बुकमार्क करो"; }
   renderAnalysis();
 }
 function removeBookmark(q){
   var list = loadBookmarks().filter(function(b){ return b.q !== q; });
-  lsSet("htp_bookmarks", list); renderAnalysis(); toast("🔖 बुकमार्क हटाया गया");
+  lsSet("htp_bookmarks", list); fbScheduleSync(); renderAnalysis(); toast("🔖 बुकमार्क हटाया गया");
 }
 function removeWrong(q){
   var list = lsGet("htp_wrong", []).filter(function(w){ return w.q !== q; });
-  lsSet("htp_wrong", list); renderAnalysis(); toast("❌ प्रश्न गलत-सूची से हटाया गया");
+  lsSet("htp_wrong", list); fbScheduleSync(); renderAnalysis(); toast("❌ प्रश्न गलत-सूची से हटाया गया");
 }
 function startCustomQuiz(items, label){
   if(!items || !items.length){ toast("अभी कोई प्रश्न नहीं है"); return; }
@@ -1564,6 +1799,7 @@ function importProgress(input){
       if(d.wrong) lsSet("htp_wrong", d.wrong);
       if(d.substats) lsSet("htp_substats", d.substats);
       initProfileForm(); renderDashboard(); renderBoard(); renderAnalysis();
+      fbScheduleSync();
       toast("✔ बैकअप से प्रगति वापस आ गई!");
     }catch(e){ toast("⚠ यह फ़ाइल सही बैकअप नहीं लगती — वही फ़ाइल चुनो जो यहाँ से डाउनलोड हुई थी"); }
     input.value = "";
@@ -1588,6 +1824,7 @@ renderDashboard();
 renderBoard();
 renderAnalysis();
 initProfileForm();
+fbInit();
 /* Deep link: #quiz-<sid>-<ci> seedha wahi adhyay kholta hai, #daily seedha aaj ka challenge */
 (function(){
   var h = location.hash || "";
