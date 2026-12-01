@@ -23,6 +23,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"प्रश्नों का अभ्यास कैसे करें?","acceptedAnswer":{"@type":"Answer","text":"अपनी कक्षा के भाग में विषय खोलो, अध्याय के सामने “प्रश्न शुरू करो” दबाओ। एक बार में एक प्रश्न मिलेगा, उसके 4 विकल्प होंगे — एक चुनते ही जवाब सही है या गलत, तुरंत पता चल जाएगा।"}},{"@type":"Question","name":"प्रश्न किस पाठ्यक्रम और किन पाठ्यपुस्तकों पर आधारित हैं?","acceptedAnswer":{"@type":"Answer","text":"अध्यायों के नाम और क्रम बिहार बोर्ड (BSEB) के वर्तमान पाठ्यक्रम की NCERT/BSTBPC पाठ्यपुस्तकों से लिए गए हैं। प्रश्न इन्हीं अध्यायों पर आधारित अभ्यास-प्रश्न हैं; ये बोर्ड परीक्षा के आधिकारिक प्रश्न-पत्र नहीं हैं।"}},{"@type":"Question","name":"स्तरों में टाइमर कैसे काम करता है?","acceptedAnswer":{"@type":"Answer","text":"आसान स्तर में कोई टाइमर नहीं है। मध्यम स्तर में सिर्फ़ हर 5वें प्रश्न (प्रश्न 5, 10, 15, 20) पर 30 सेकंड का टाइमर लगता है। कठिन स्तर में हर प्रश्न पर 30 सेकंड का टाइमर लगता है।"}}]}
 </script>
+<noscript><style>[data-view]{display:block!important}</style></noscript>
 <link rel="icon" href="data:," />
 <title>हम तुम पढ़े — बिहार बोर्ड कक्षा 9, 10 और 12 प्रश्न सेट</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -454,6 +455,20 @@ footer a:hover{color:#C99CFF}
 .fb-btn-out{background:var(--red-soft);border:1.5px solid var(--red);color:#FFD3CE}
 .fb-btn:active{transform:scale(.97)}
 .fb-syncnote{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:9px;line-height:1.5}
+/* Email + password login */
+.fb-btn-email{background:linear-gradient(135deg,var(--neon2),var(--neon));color:#fff;box-shadow:0 6px 20px rgba(124,58,237,.4)}
+.fb-emailbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.fb-email-title{font-weight:800;font-size:14.5px;margin-bottom:9px}
+.fb-email-title span{color:var(--muted);font-weight:600;font-size:12.5px}
+.fb-email-form{display:grid;gap:8px}
+.fb-email-form input{border:1.5px solid var(--line);border-radius:11px;padding:12px;background:var(--bg2);color:var(--ink);min-height:48px;width:100%}
+.fb-email-form input:focus{outline:2px solid var(--neon);outline-offset:1px}
+.fb-linkbtn{background:none;border:0;color:#C99CFF;font-weight:700;font-size:13px;min-height:40px;padding:6px 2px;text-align:left;text-decoration:underline;cursor:pointer}
+/* Views — har section ka sirf apna content: Home me sirf Home, Leaderboard me sirf Leaderboard, Profile me sirf Profile */
+[data-view]{display:none}
+[data-view].view-on{display:block}
+main section[id],footer section[id]{scroll-margin-top:118px}
+@media(max-width:820px){main section[id]{scroll-margin-top:158px}}
 .lb-source{display:flex;gap:8px;align-items:flex-start;border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.55;margin-bottom:12px}
 .lb-source.info{background:var(--neon-soft);border:1px solid var(--neon);color:#E4D4FF}
 .lb-source.ok{background:var(--green-soft);border:1px solid var(--green);color:#C9F5D6}
@@ -469,15 +484,15 @@ footer a:hover{color:#C99CFF}
 
 <header>
   <div class="wrap header-in">
-    <a class="logo" href="#">
+    <a class="logo" href="#home">
       <span class="logo-mark"><svg viewBox="0 0 24 24" fill="#FFC531" aria-hidden="true"><path d="M2.5 18.5h19l-1.6 2H4.1l-1.6-2ZM2 8.2l5.2 3.4L12 5l4.8 6.6L22 8.2l-1.7 8.3H3.7L2 8.2Zm10-4.7a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2ZM3.6 6.4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm16.8 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/></svg></span>
       <span><b>हम तुम पढ़े</b><small>बिहार बोर्ड • प्रश्न क्विज़</small></span>
     </a>
     <nav class="mainnav">
-      <a href="#" class="nav-active">🏠 होम</a>
-      <a href="#categories">🗂 श्रेणियाँ</a>
-      <a href="#leaderboard">🏆 लीडरबोर्ड</a>
-      <a href="#profile">👤 प्रोफ़ाइल</a>
+      <a href="#home" data-nav="home" class="nav-active">🏠 होम</a>
+      <a href="#categories" data-nav="categories">🗂 श्रेणियाँ</a>
+      <a href="#leaderboard" data-nav="leaderboard">🏆 लीडरबोर्ड</a>
+      <a href="#profile" data-nav="profile">👤 प्रोफ़ाइल</a>
     </nav>
     <div class="header-actions">
       <a class="login-btn" href="#profile" id="hdrLoginBtn">👤 मेरी प्रोफ़ाइल</a>
@@ -488,7 +503,7 @@ footer a:hover{color:#C99CFF}
 <main class="wrap">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" data-view="home">
     <div class="hero-grid">
       <div>
         <span class="hero-tag">🏆 बिहार बोर्ड • कक्षा 9, 10 और 12</span>
@@ -521,7 +536,7 @@ footer a:hover{color:#C99CFF}
   </section>
 
   <!-- CATEGORIES -->
-  <section class="cats" id="categories">
+  <section class="cats" id="categories" data-view="categories">
     <div class="cats-head">
       <h2>श्रेणी चुनो</h2>
       <p>अपनी कक्षा या संकाय चुनो — अध्यायवार सेट वहीं खुलेंगे।</p>
@@ -537,7 +552,7 @@ footer a:hover{color:#C99CFF}
   </section>
 
   <!-- DASHBOARD -->
-  <section class="dash" id="dashboard">
+  <section class="dash" id="dashboard" data-view="profile">
     <h2>🏠 मेरा डैशबोर्ड</h2>
     <p class="dash-sub">आज की प्रगति, कुल अध्याय-प्रश्न और तुम्हारा स्कोर — सब एक जगह।</p>
     <div class="dash-grid">
@@ -550,7 +565,7 @@ footer a:hover{color:#C99CFF}
     <div class="dash-cols">
       <div class="panel" id="profile">
         <h3>👤 मेरी प्रोफ़ाइल</h3>
-        <p>Firebase से login करो — तुम्हारी प्रगति (स्कोर, प्रयास, बुकमार्क और गलत प्रश्न) तुम्हारे खाते में sync हो जाएगी और किसी भी डिवाइस पर login करते ही वापस मिल जाएगी। Login न करो तो भी प्रगति इसी ब्राउज़र में सहेजी रहती है और बैकअप वाला पुराना तरीका चलता रहता है।</p>
+        <p>Google, किसी भी ईमेल (Gmail या अन्य) या Guest से login करो — तुम्हारी प्रगति (स्कोर, प्रयास, बुकमार्क और गलत प्रश्न) तुम्हारे खाते में sync हो जाएगी और किसी भी डिवाइस पर login करते ही वापस मिल जाएगी। Login न करो तो भी प्रगति इसी ब्राउज़र में सहेजी रहती है और बैकअप वाला पुराना तरीका चलता रहता है।</p>
         <div class="fb-status info" id="fbAuthStatus">🔄 Firebase से जुड़ने की कोशिश हो रही है…</div>
         <div class="fb-authbox">
           <div class="fb-who">
@@ -561,11 +576,24 @@ footer a:hover{color:#C99CFF}
             <button class="fb-btn fb-btn-google" onclick="fbLoginGoogle()"><span aria-hidden="true">G</span> Google से Login करो</button>
             <button class="fb-btn fb-btn-anon" onclick="fbLoginAnon()">🕶 बिना नाम Login (Guest)</button>
           </div>
+          <div class="fb-emailbox" id="fbEmailBox">
+            <div class="fb-email-title">✉️ ईमेल से Login करो <span>— Gmail या कोई भी दूसरा ईमेल चलेगा</span></div>
+            <div class="fb-email-form">
+              <input type="email" id="fbEmail" placeholder="तुम्हारा ईमेल — जैसे name@gmail.com" autocomplete="email" maxlength="80">
+              <input type="password" id="fbPass" placeholder="पासवर्ड (कम से कम 6 अक्षर)" autocomplete="current-password" maxlength="64" onkeydown="if(event.key==='Enter'){fbLoginEmail();}">
+            </div>
+            <div class="fb-btns" style="margin-top:9px">
+              <button class="fb-btn fb-btn-email" onclick="fbLoginEmail()">✉️ ईमेल से Login करो</button>
+              <button class="fb-btn fb-btn-anon" onclick="fbRegisterEmail()">📝 नया खाता बनाओ</button>
+            </div>
+            <button class="fb-linkbtn" onclick="fbResetPass()">पासवर्ड भूल गए हो? — रीसेट ईमेल भेजो</button>
+            <p class="fb-syncnote" style="margin-top:2px">पहली बार आए हो तो पहले “नया खाता बनाओ” दबाकर उसी ईमेल और पासवर्ड से खाता बना लो, फिर उसी से हर डिवाइस पर Login होगा।</p>
+          </div>
           <div class="fb-btns" id="fbLogoutBtns" style="display:none">
             <button class="fb-btn fb-btn-anon" onclick="fbSyncNow(true)">☁️ अभी Sync करो</button>
             <button class="fb-btn fb-btn-out" onclick="fbLogout()">🚪 Logout</button>
           </div>
-          <p class="fb-syncnote" id="fbSyncNote">Guest (anonymous) login में नाम नहीं देना पड़ता, लेकिन वही डिवाइस/ब्राउज़र याद रहता है — सभी डिवाइस पर एक जैसी प्रगति के लिए Google login बेहतर है।</p>
+          <p class="fb-syncnote" id="fbSyncNote">Guest (anonymous) login में नाम नहीं देना पड़ता, लेकिन वही डिवाइस/ब्राउज़र याद रहता है — सभी डिवाइस पर एक जैसी प्रगति के लिए Google या ईमेल login बेहतर है।</p>
         </div>
         <p style="background:var(--gold-soft);border:1px solid var(--gold);border-radius:11px;padding:10px 12px;color:#FFE9B0!important">💡 <b>बिना login के:</b> नाम, प्रगति और स्कोर <b>सिर्फ़ इसी डिवाइस के इस ब्राउज़र में</b> सहेजे जाते हैं — कैश साफ़ होने या फ़ोन बदलने पर मिट सकते हैं। इसलिए या तो ऊपर से <b>Firebase login</b> कर लो, या नीचे से <b>बैकअप फ़ाइल</b> डाउनलोड करके रख लो — नए फ़ोन/ब्राउज़र में वही फ़ाइल डालकर प्रगति वापस मिल जाएगी।</p>
         <div class="pf-form">
@@ -615,7 +643,7 @@ footer a:hover{color:#C99CFF}
   </section>
 
   <!-- CLASS 12 (Bihar Board) -->
-  <section class="class-sec sec-12" id="class12">
+  <section class="class-sec sec-12" id="class12" data-view="categories">
     <div class="sec-head">
       <div>
         <h2>🏫 कक्षा 12 — बिहार बोर्ड (इंटर)</h2>
@@ -628,7 +656,7 @@ footer a:hover{color:#C99CFF}
   </section>
 
   <!-- CLASS 10 (Bihar Board) -->
-  <section class="class-sec sec-10" id="class10">
+  <section class="class-sec sec-10" id="class10" data-view="categories">
     <div class="sec-head">
       <div>
         <h2>📗 कक्षा 10 — बिहार बोर्ड (मैट्रिक)</h2>
@@ -640,7 +668,7 @@ footer a:hover{color:#C99CFF}
   </section>
 
   <!-- CLASS 9 (Bihar Board) -->
-  <section class="class-sec sec-9" id="class9">
+  <section class="class-sec sec-9" id="class9" data-view="categories">
     <div class="sec-head">
       <div>
         <h2>📙 कक्षा 9 — बिहार बोर्ड</h2>
@@ -652,7 +680,7 @@ footer a:hover{color:#C99CFF}
   </section>
 
   <!-- LEADERBOARD -->
-  <section class="dash" id="leaderboard">
+  <section class="dash" id="leaderboard" data-view="leaderboard">
     <h2>🏆 सभी Users का Leaderboard</h2>
     <p class="dash-sub">यह <b style="color:var(--ink)">सभी विद्यार्थियों का असली ग्लोबल लीडरबोर्ड</b> है — हर user का सहेजा हुआ स्कोर Firebase में जमा होता है और यहीं सबको दिखता है। कोई भी सेट या दैनिक चैलेंज पूरा करके परिणाम-पेज से अपना स्कोर दर्ज करो — वह तुरंत इस सूची में आ जाएगा। सबसे अच्छे स्कोर के लिए अपना नाम प्रोफ़ाइल में सही रखो।</p>
     <div class="lb-source info" id="fbBoardStatus" style="background:var(--neon-soft);border:1px solid var(--neon);color:#E4D4FF">🔄 Firebase से जुड़ने की कोशिश हो रही है — ग्लोबल स्कोर लोड हो रहे हैं…</div>
@@ -665,7 +693,7 @@ footer a:hover{color:#C99CFF}
   </section>
 
   <!-- FEATURES -->
-  <section class="features">
+  <section class="features" data-view="home">
     <div class="feat-grid">
       <div class="feat"><div class="fi">🎯</div><b>एक बार में एक प्रश्न</b><p>सारे प्रश्न सूची में नहीं दिखते — एक समय में सिर्फ़ एक प्रश्न आता है, जवाब देते ही अगला प्रश्न स्लाइड होकर आ जाता है।</p></div>
       <div class="feat"><div class="fi">✔</div><b>तुरंत जानकारी — रंग के साथ निशान भी</b><p>सही जवाब हरा होता है और उस पर ✔ का निशान भी लगता है; गलत जवाब पर ✘ दिखता है — इसलिए सिर्फ़ रंग पर निर्भर नहीं रहना पड़ता। गलत चुनने पर सही वाला विकल्प अपने आप दिख जाता है।</p></div>
@@ -675,7 +703,7 @@ footer a:hover{color:#C99CFF}
   </section>
 
   <!-- HOW -->
-  <section class="how" id="how">
+  <section class="how" id="how" data-view="home">
     <h2 style="font-size:28px">कैसे काम करता है?</h2>
     <div class="how-grid">
       <div class="step"><span class="num">1</span><b>कक्षा और विषय चुनो</b><p>अपनी कक्षा (9, 10 या 12) के भाग में जाओ और विषय के अध्यायवार सेट खोलो। कक्षा 12 में विज्ञान, कला और वाणिज्य के अलग भाग हैं।</p></div>
@@ -685,7 +713,7 @@ footer a:hover{color:#C99CFF}
   </section>
 
   <!-- सवाल-जवाब -->
-  <section class="faq" id="faq">
+  <section class="faq" id="faq" data-view="home">
     <h2 style="font-size:28px;margin-bottom:16px">आम सवाल-जवाब</h2>
     <details><summary>प्रश्नों का अभ्यास कैसे करें?</summary><p>अपनी कक्षा के भाग में विषय खोलो, अध्याय के सामने “प्रश्न शुरू करो” दबाओ। एक बार में एक प्रश्न मिलेगा, उसके 4 विकल्प होंगे — एक चुनते ही जवाब सही है या गलत, तुरंत पता चल जाएगा।</p></details>
     <details><summary>गलत जवाब चुन लिया तो क्या होगा?</summary><p>कोई बात नहीं — तुम्हारा चुना विकल्प लाल होगा और सही वाला विकल्प हरा दिख जाएगा, साथ में छोटी व्याख्या मिलेगी कि चुना हुआ जवाब क्यों गलत था और सही जवाब क्यों सही है। फिर “अगला प्रश्न” दबाकर आगे बढ़ो।</p></details>
@@ -695,12 +723,13 @@ footer a:hover{color:#C99CFF}
     <details><summary>स्तरों में टाइमर कैसे काम करता है?</summary><p>आसान शब्दों में — <b>आसान:</b> कोई टाइमर नहीं, आराम से सोचकर जवाब दो। <b>मध्यम:</b> सिर्फ़ हर 5वें प्रश्न पर (प्रश्न नंबर 5, 10, 15 और 20) 30 सेकंड का टाइमर लगता है; बाकी प्रश्नों में कोई टाइमर नहीं। <b>कठिन:</b> हर प्रश्न पर 30 सेकंड का टाइमर लगता है। टाइमर वाले प्रश्न में समय खत्म हो जाए तो सही जवाब और व्याख्या दिखती है और अगला प्रश्न अपने आप आ जाता है।</p></details>
     <details><summary>प्रश्न किस पाठ्यक्रम और किन किताबों से हैं?</summary><p>अध्यायों के नाम और क्रम बिहार बोर्ड (BSEB) के वर्तमान पाठ्यक्रम की NCERT/BSTBPC पाठ्यपुस्तकों से लिए गए हैं — पूरी जानकारी नीचे “स्रोत और पाठ्यक्रम” भाग में दी गई है। ध्यान रहे: ये अभ्यास-प्रश्न हैं, बोर्ड परीक्षा के आधिकारिक प्रश्न-पत्र नहीं।</p></details>
     <details><summary>लीडरबोर्ड में मेरा स्कोर कैसे आता है?</summary><p>कोई भी सेट या दैनिक चैलेंज पूरा करके परिणाम-पेज पर “स्कोर सहेजो” दबाओ — तुम्हारा स्कोर Firebase में जमा होकर “सभी Users का Leaderboard” में सबको दिखने लगता है। वहाँ नाम, स्कोर, सटीकता (%) और स्तर दिखता है, और ऊपर के बटन से All Time / This Week / Today के हिसाब से सूची बदल सकती है। अगर कभी Firebase से connect न हो पाए तो साइट साफ़ बताकर सिर्फ़ इस डिवाइस के स्कोर (local fallback) दिखाती है।</p></details>
-    <details><summary>फ़ोन बदलने या कैश साफ़ होने पर मेरी प्रगति का क्या होगा?</summary><p>अगर तुमने प्रोफ़ाइल भाग से Firebase login (Google या Guest) किया हुआ है, तो तुम्हारी प्रगति — स्कोर, प्रयास, बुकमार्क और गलत प्रश्न — तुम्हारे खाते में sync रहती है; नए फ़ोन पर उसी खाते से login करते ही सब वापस आ जाएगा। बिना login के प्रगति सिर्फ़ इसी ब्राउज़र में रहती है और कैश/डेटा साफ़ होने पर मिट सकती है — उस स्थिति में प्रोफ़ाइल भाग से “प्रगति का बैकअप डाउनलोड करो” वाली फ़ाइल ही बचाव है।</p></details>
+    <details><summary>ईमेल से login कैसे करूँ — Gmail के अलावा दूसरा ईमेल चलेगा?</summary><p>हाँ, कोई भी ईमेल चलेगा — Gmail, Outlook, Yahoo या कोई और। ऊपर “प्रोफ़ाइल” भाग में जाओ, वहाँ “✉️ ईमेल से Login करो” वाले हिस्से में अपना ईमेल और पासवर्ड लिखो। पहली बार हो तो पहले “📝 नया खाता बनाओ” दबाकर खाता बनाना होगा; उसके बाद उसी ईमेल-पासवर्ड से किसी भी डिवाइस पर login हो जाएगा। पासवर्ड भूल जाओ तो वहीं “पासवर्ड भूल गए हो?” से रीसेट ईमेल मँगवा सकते हो। चाहो तो Google से एक-क्लिक login या बिना नाम वाला Guest login भी वहीं मौजूद है।</p></details>
+    <details><summary>फ़ोन बदलने या कैश साफ़ होने पर मेरी प्रगति का क्या होगा?</summary><p>अगर तुमने प्रोफ़ाइल भाग से Firebase login (Google, किसी भी ईमेल या Guest) किया हुआ है, तो तुम्हारी प्रगति — स्कोर, प्रयास, बुकमार्क और गलत प्रश्न — तुम्हारे खाते में sync रहती है; नए फ़ोन पर उसी खाते से login करते ही सब वापस आ जाएगा। बिना login के प्रगति सिर्फ़ इसी ब्राउज़र में रहती है और कैश/डेटा साफ़ होने पर मिट सकती है — उस स्थिति में प्रोफ़ाइल भाग से “प्रगति का बैकअप डाउनलोड करो” वाली फ़ाइल ही बचाव है।</p></details>
     <details><summary>किसी प्रश्न में गलती मिले तो क्या करूँ?</summary><p>क्विज़ में हर प्रश्न के नीचे “⚠ इस प्रश्न में गलती बताओ” बटन है — उसे दबाते ही ईमेल तैयार हो जाएगा, बस भेज देना। नीचे फ़ीडबैक फ़ॉर्म से भी बता सकते हो।</p></details>
   </section>
 
   <!-- SOURCES / ABOUT / PRIVACY / FEEDBACK -->
-  <section class="info-sec" id="sources">
+  <section class="info-sec" id="sources" data-view="home">
     <div class="info-card">
       <h3>📚 स्रोत और पाठ्यक्रम — प्रश्न कहाँ से हैं?</h3>
       <p><b>पाठ्यक्रम:</b> इस साइट के सभी अध्यायों के नाम और क्रम <b>बिहार विद्यालय परीक्षा समिति (BSEB), पटना</b> के वर्तमान पाठ्यक्रम के अनुसार हैं — कक्षा 9 और 10 (मैट्रिक) तथा कक्षा 12 (इंटर: विज्ञान, कला और वाणिज्य संकाय)।</p>
@@ -716,7 +745,7 @@ footer a:hover{color:#C99CFF}
       <h3>🔒 गोपनीयता नीति (Privacy Policy)</h3>
       <ul>
         <li><b>बिना login के</b> साइट पूरी तरह तुम्हारे ब्राउज़र में चलती है — नाम, कक्षा, स्कोर, प्रगति, बुकमार्क और गलत प्रश्न <b>सिर्फ़ तुम्हारे अपने डिवाइस के ब्राउज़र</b> में सहेजे जाते हैं (local storage)।</li>
-        <li><b>Firebase login करने पर</b> (Google या Guest/anonymous) तुम्हारा नाम, कक्षा, स्कोर, प्रयास-संख्या, बुकमार्क और गलत प्रश्न Google के Firebase (Firestore) में तुम्हारे खाते से जुड़कर सहेजे जाते हैं, ताकि वे दूसरे डिवाइस पर भी दिखें। Google login में Google खाते का नाम और ईमेल Firebase Auth में रहता है; साइट पर ईमेल किसी और user को नहीं दिखाया जाता।</li>
+        <li><b>Firebase login करने पर</b> (Google, ईमेल-पासवर्ड या Guest/anonymous) तुम्हारा नाम, कक्षा, स्कोर, प्रयास-संख्या, बुकमार्क और गलत प्रश्न Google के Firebase (Firestore) में तुम्हारे खाते से जुड़कर सहेजे जाते हैं, ताकि वे दूसरे डिवाइस पर भी दिखें। Google या ईमेल login में तुम्हारा ईमेल Firebase Auth में रहता है; साइट पर ईमेल किसी और user को नहीं दिखाया जाता। पासवर्ड Firebase के सुरक्षित सर्वर पर रहता है — इस साइट को तुम्हारा पासवर्ड कभी दिखता या मिलता नहीं है।</li>
         <li>लीडरबोर्ड में सिर्फ़ <b>नाम, स्कोर, सटीकता और स्तर</b> सभी users को दिखता है — ईमेल या कोई निजी जानकारी लीडरबोर्ड में नहीं आती।</li>
         <li>Logout करने पर इस डिवाइस पर sync रुक जाता है; ब्राउज़र में सहेजी स्थानीय प्रगति वैसे ही रहती है। ब्राउज़र का डेटा साफ़ करने से स्थानीय जानकारी मिट जाती है — login किया हो तो खाते से वापस आ जाएगी, वरना बैकअप फ़ाइल काम आएगी।</li>
         <li>ईमेल या फ़ीडबैक भेजने पर तुम्हारा संदेश सिर्फ़ तुम्हारे ईमेल खाते से हमारे ईमेल (anilx576@hotmail.com) पर आता है — उसका उपयोग सिर्फ़ जवाब देने और ग़लती सुधारने के लिए होगा।</li>
@@ -1366,14 +1395,16 @@ function fbUpdateAuthUI(){
   var nameEl = document.getElementById("fbUserName"), metaEl = document.getElementById("fbUserMeta");
   var av = document.getElementById("fbAvatar"), hdr = document.getElementById("hdrLoginBtn");
   var loginBtns = document.getElementById("fbLoginBtns"), outBtns = document.getElementById("fbLogoutBtns");
+  var emailBox = document.getElementById("fbEmailBox");
   var note = document.getElementById("fbSyncNote");
   if(fbUser){
     var prof = lsGet("htp_profile", null);
-    var disp = fbUser.displayName || (prof && prof.name) || (fbUser.isAnonymous ? "Guest User" : "मेरा खाता");
+    var disp = fbUser.displayName || (prof && prof.name) || (fbUser.isAnonymous ? "Guest User" : (fbUser.email ? fbUser.email.split("@")[0] : "मेरा खाता"));
     if(nameEl) nameEl.textContent = disp;
-    if(metaEl) metaEl.textContent = fbUser.isAnonymous ? "Guest (anonymous) login — इसी ब्राउज़र से जुड़ा खाता" : (fbUser.email || "Google खाते से login");
+    if(metaEl) metaEl.textContent = fbUser.isAnonymous ? "Guest (anonymous) login — इसी ब्राउज़र से जुड़ा खाता" : (fbUser.email ? fbUser.email + " — ईमेल/Google खाते से login" : "Google खाते से login");
     if(av) av.innerHTML = fbUser.photoURL ? '<img src="'+escapeHtml(fbUser.photoURL)+'" alt="">' : (fbUser.isAnonymous ? "🕶" : "👤");
     if(loginBtns) loginBtns.style.display = "none";
+    if(emailBox) emailBox.style.display = "none";
     if(outBtns) outBtns.style.display = "flex";
     if(hdr) hdr.textContent = "👤 " + (disp.length > 14 ? disp.slice(0, 14) + "…" : disp);
     fbSetStatus("fbAuthStatus", "ok", "🟢 <b>Firebase se connected — login ho gaya hai.</b> Tumhari progress (score, attempts, bookmarks, galat questions) ab is khate mein sync hoti rahegi — dusre device par isi khate se login karte hi sab dikhega.");
@@ -1383,10 +1414,11 @@ function fbUpdateAuthUI(){
     if(metaEl) metaEl.textContent = "Login करने पर प्रगति सभी डिवाइस पर sync होगी";
     if(av) av.innerHTML = "👤";
     if(loginBtns) loginBtns.style.display = "flex";
+    if(emailBox) emailBox.style.display = "block";
     if(outBtns) outBtns.style.display = "none";
     if(hdr) hdr.textContent = "👤 मेरी प्रोफ़ाइल";
-    if(!fbFailed) fbSetStatus("fbAuthStatus", "info", "☁️ <b>Firebase taiyaar hai.</b> Google ya Guest login karo — progress sync hogi aur tumhara score global leaderboard mein dikhega. Bina login ke bhi sab kuchh is device par chalta rahega.");
-    if(note) note.textContent = "Guest (anonymous) login में नाम नहीं देना पड़ता, लेकिन वही डिवाइस/ब्राउज़र याद रहता है — सभी डिवाइस पर एक जैसी प्रगति के लिए Google login बेहतर है।";
+    if(!fbFailed) fbSetStatus("fbAuthStatus", "info", "☁️ <b>Firebase taiyaar hai.</b> Google, किसी भी ईमेल (Gmail या अन्य) ya Guest — jaise chaaho login karo; progress sync hogi aur tumhara score global leaderboard mein dikhega. Bina login ke bhi sab kuchh is device par chalta rahega.");
+    if(note) note.textContent = "Guest (anonymous) login में नाम नहीं देना पड़ता, लेकिन वही डिवाइस/ब्राउज़र याद रहता है — सभी डिवाइस पर एक जैसी प्रगति के लिए Google या ईमेल login बेहतर है।";
   }
 }
 function fbLoginGoogle(){
@@ -1405,6 +1437,49 @@ function fbLoginAnon(){
   if(!fbAuth){ toast("⚠ Firebase se connect nahi ho raha — thodi der baad phir koshish karo"); return; }
   toast("🔄 Guest login ho raha hai…");
   fbAuth.signInAnonymously().then(function(){ toast("✔ Guest login ho gaya — progress sync hone lagegi"); }).catch(function(){ toast("⚠ Guest login nahi ho paya — Firebase se connect nahi ho raha"); });
+}
+/* --- Email + password login (Gmail ya koi bhi doosra email) --- */
+function fbAuthErrMsg(err){
+  var c = err && err.code ? err.code : "";
+  if(c === "auth/invalid-email") return "⚠ ईमेल सही नहीं लग रहा — ठीक से लिखकर फिर कोशिश करो";
+  if(c === "auth/user-not-found") return "⚠ इस ईमेल से कोई खाता नहीं है — पहले नीचे “नया खाता बनाओ” दबाकर खाता बना लो";
+  if(c === "auth/wrong-password" || c === "auth/invalid-credential" || c === "auth/invalid-login-credentials") return "⚠ पासवर्ड गलत है — फिर कोशिश करो, या “पासवर्ड भूल गए” से रीसेट कर लो";
+  if(c === "auth/email-already-in-use") return "⚠ इस ईमेल से खाता पहले से बना है — सीधे “ईमेल से Login करो” दबाओ";
+  if(c === "auth/weak-password") return "⚠ पासवर्ड कमज़ोर है — कम से कम 6 अक्षरों का पासवर्ड रखो";
+  if(c === "auth/operation-not-allowed") return "⚠ ईमेल-login अभी Firebase Console में चालू नहीं है — वहाँ Authentication → Sign-in method में “Email/Password” enable करना होगा";
+  if(c === "auth/too-many-requests") return "⚠ बहुत बार गलत कोशिश हो गई — थोड़ी देर रुककर फिर कोशिश करो";
+  if(c === "auth/network-request-failed") return "⚠ इंटरनेट/Firebase से connect नहीं हो पाया — फिर कोशिश करो";
+  return "⚠ Login nahi ho paya" + (c ? " (" + c + ")" : "") + " — phir koshish karo";
+}
+function fbReadEmailPass(needPass){
+  var em = document.getElementById("fbEmail"), pw = document.getElementById("fbPass");
+  var email = em ? em.value.trim() : "", pass = pw ? pw.value : "";
+  if(!email || email.indexOf("@") < 1 || email.indexOf(".") < 0){ toast("⚠ पहले अपना सही ईमेल लिखो — जैसे name@gmail.com"); if(em) em.focus(); return null; }
+  if(needPass && pass.length < 6){ toast("⚠ पासवर्ड कम से कम 6 अक्षरों का होना चाहिए"); if(pw) pw.focus(); return null; }
+  return {email:email, pass:pass};
+}
+function fbLoginEmail(){
+  if(!fbAuth){ toast("⚠ Firebase se connect nahi ho raha — thodi der baad phir koshish karo"); return; }
+  var d = fbReadEmailPass(true); if(!d) return;
+  toast("🔄 ईमेल से login हो रहा है…");
+  fbAuth.signInWithEmailAndPassword(d.email, d.pass).then(function(){
+    toast("✔ Login ho gaya — progress sync hone lagegi");
+  }).catch(function(err){ toast(fbAuthErrMsg(err)); });
+}
+function fbRegisterEmail(){
+  if(!fbAuth){ toast("⚠ Firebase se connect nahi ho raha — thodi der baad phir koshish karo"); return; }
+  var d = fbReadEmailPass(true); if(!d) return;
+  toast("🔄 नया खाता बन रहा है…");
+  fbAuth.createUserWithEmailAndPassword(d.email, d.pass).then(function(){
+    toast("✔ खाता बन गया और login भी हो गया — अब इसी ईमेल से किसी भी डिवाइस पर login होगा");
+  }).catch(function(err){ toast(fbAuthErrMsg(err)); });
+}
+function fbResetPass(){
+  if(!fbAuth){ toast("⚠ Firebase se connect nahi ho raha — thodi der baad phir koshish karo"); return; }
+  var d = fbReadEmailPass(false); if(!d) return;
+  fbAuth.sendPasswordResetEmail(d.email).then(function(){
+    toast("📧 पासवर्ड रीसेट का ईमेल भेज दिया गया है — अपना inbox (और spam folder) check karo");
+  }).catch(function(err){ toast(fbAuthErrMsg(err)); });
 }
 function fbLogout(){
   if(!fbAuth) return;
@@ -1825,13 +1900,40 @@ renderBoard();
 renderAnalysis();
 initProfileForm();
 fbInit();
-/* Deep link: #quiz-<sid>-<ci> seedha wahi adhyay kholta hai, #daily seedha aaj ka challenge */
-(function(){
+/* ============ VIEWS / ROUTER — har section me sirf usi ka content ============
+   Home kholo to sirf Home, Leaderboard kholo to sirf Leaderboard,
+   Profile kholo to sirf Profile/Dashboard — sab kuchh ek lambi line me nahi. */
+var VIEW_BY_HASH = {
+  "":"home", "#":"home", "#home":"home",
+  "#categories":"categories", "#class12":"categories", "#class10":"categories", "#class9":"categories",
+  "#leaderboard":"leaderboard",
+  "#profile":"profile", "#dashboard":"profile", "#bookmarks":"profile",
+  "#how":"home", "#faq":"home", "#sources":"home", "#about":"home", "#privacy":"home", "#feedback":"home"
+};
+function showView(view, targetId){
+  var secs = document.querySelectorAll("[data-view]");
+  for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("view-on", secs[i].getAttribute("data-view") === view); }
+  var links = document.querySelectorAll("nav.mainnav a[data-nav]");
+  for(var j=0;j<links.length;j++){ links[j].classList.toggle("nav-active", links[j].getAttribute("data-nav") === view); }
+  if(targetId){
+    var el = document.getElementById(targetId);
+    if(el){ setTimeout(function(){ el.scrollIntoView({behavior:"smooth", block:"start"}); }, 40); return; }
+  }
+  window.scrollTo(0, 0);
+}
+function route(){
   var h = location.hash || "";
+  /* Deep link: #quiz-<sid>-<ci> seedha wahi adhyay kholta hai, #daily seedha aaj ka challenge */
   var m = h.match(/^#quiz-([a-z0-9]+)-(\d+)$/);
-  if(m && QB_SUBJECTS[m[1]]){ openChapter(m[1], +m[2]); return; }
-  if(h === "#daily"){ openDaily(); }
-})();
+  if(m && QB_SUBJECTS[m[1]]){ showView("categories", null); openChapter(m[1], +m[2]); return; }
+  if(h === "#daily"){ showView("profile", null); openDaily(); return; }
+  var view = VIEW_BY_HASH[h] || "home";
+  var targetId = null;
+  if(h.length > 1 && h !== "#home" && document.getElementById(h.slice(1))) targetId = h.slice(1);
+  showView(view, targetId);
+}
+window.addEventListener("hashchange", route);
+route();
 </script>
 </body>
 </html>
